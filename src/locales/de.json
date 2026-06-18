@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "Home",
+    "howItWorks": "How It Works",
+    "technology": "Technology",
+    "applications": "Applications",
+    "projects": "Projects",
+    "configurator": "Configurator",
+    "contact": "Contact",
+    "quote": "Get a Quote"
+  },
+  "hero": {
+    "eyebrow": "Invisible Climate Control",
+    "title": "Comfort should be invisible.",
+    "subtitle": "Radiant heating and cooling panels hidden inside ceilings and walls. No radiators. No vents. No noise. Just architecture, breathing.",
+    "ctaExplore": "Explore the technology",
+    "ctaCalculate": "Calculate your project",
+    "scroll": "Scroll to enter"
+  },
+  "scenes": {
+    "arrival": { "label": "01 — Arrival", "headline": "A building, before it speaks." },
+    "xray": { "label": "02 — X-Ray", "headline": "Walls dissolve. The system appears." },
+    "winter": { "label": "03 — Winter", "headline": "Warmth that radiates, not blows.", "body": "Warm water circulates through the hidden panel grid. Heat rises evenly into furniture, floors and skin — no fans, no drafts, no dust." },
+    "summer": { "label": "04 — Summer", "headline": "Cooling that absorbs the day.", "body": "The same panels absorb room heat in summer. Cool surfaces, still air, total silence." },
+    "panel": { "label": "05 — Panel", "headline": "Five layers. One quiet machine.", "layers": ["Fire-resistant gypsum board", "Water pipes with oxygen barrier", "EPS insulation (high density)", "Quick-connect fittings", "Mounting structure"] },
+    "applications": { "label": "06 — Applications", "headline": "Built for every space.", "items": { "homes": "Homes", "apartments": "Apartments", "hotels": "Hotels", "offices": "Offices", "hospitals": "Hospitals", "schools": "Schools", "restaurants": "Restaurants", "industrial": "Industrial" } },
+    "factory": { "label": "07 — Factory", "headline": "From raw material to your ceiling.", "steps": ["Raw materials", "Precision manufacturing", "Quality testing", "Fast delivery", "Easy installation"] },
+    "configurator": { "label": "08 — Configurator", "headline": "Your building. Calculated in seconds." }
+  },
+  "benefits": {
+    "title": "Engineered for performance. Designed for life.",
+    "items": {
+      "efficient": { "t": "Energy efficient", "d": "Up to 35% lower energy use with low-temperature water." },
+      "invisible": { "t": "Invisible comfort", "d": "Hidden in the ceiling. No radiators eating your walls." },
+      "silent": { "t": "Silent operation", "d": "No fans. No compressors humming in the room." },
+      "year": { "t": "Heating + cooling", "d": "One system, four seasons. Switch with one tap." },
+      "even": { "t": "Even temperature", "d": "Uniform comfort across every corner of the room." },
+      "healthy": { "t": "Healthy air", "d": "No forced airflow means less dust and allergens." }
+    }
+  },
+  "config": {
+    "title": "AI energy calculator",
+    "subtitle": "Tell us about your building. We'll model the panels, the load, and the savings — instantly.",
+    "buildingType": "Building type",
+    "area": "Area (m²)",
+    "ceiling": "Ceiling height (m)",
+    "insulation": "Insulation level",
+    "climate": "Climate",
+    "rooms": "Number of rooms",
+    "mode": "System",
+    "types": { "house": "House", "apartment": "Apartment", "office": "Office", "hotel": "Hotel", "hospital": "Hospital", "school": "School" },
+    "insulationLevels": { "low": "Low", "medium": "Medium", "high": "High", "passive": "Passive" },
+    "climates": { "mild": "Mild", "moderate": "Moderate", "cold": "Cold", "alpine": "Alpine" },
+    "modes": { "heat": "Heating only", "cool": "Cooling only", "both": "Heating + cooling" },
+    "results": {
+      "panels": "Panels required",
+      "load": "Peak load",
+      "savings": "Yearly savings",
+      "cost": "Estimated cost",
+      "roi": "Payback period",
+      "co2": "CO₂ reduction"
+    },
+    "calculate": "Calculate",
+    "aiTitle": "AI recommendation",
+    "aiPending": "Generating tailored recommendation…",
+    "aiError": "Could not reach the AI service. The numbers above are still accurate.",
+    "requestQuote": "Request a detailed quote"
+  },
+  "contact": {
+    "title": "Let's build comfort together.",
+    "subtitle": "Our engineers will design the system for your building and send back a precise proposal.",
+    "name": "Your name",
+    "email": "Email address",
+    "project": "Project type",
+    "message": "Message",
+    "send": "Send message",
+    "thanks": "Thank you. We'll be in touch within 24 hours."
+  },
+  "footer": {
+    "tagline": "Hidden radiant heating and cooling for a comfortable, sustainable future.",
+    "quickLinks": "Quick links",
+    "resources": "Resources",
+    "brochures": "Brochures",
+    "cad": "CAD & BIM files",
+    "install": "Installation guides",
+    "tech": "Technical data",
+    "follow": "Follow us",
+    "rights": "All rights reserved",
+    "madeIn": "Made in Romania"
+  }
+}
