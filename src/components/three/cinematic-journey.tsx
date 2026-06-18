@@ -124,37 +124,40 @@ export function CinematicJourney({ progress, season }: JourneyProps) {
       <directionalLight position={[-6, 4, -2]} intensity={0.7} color="#1F7A53" />
       <pointLight position={[0, 2.5, 4]} intensity={0.8} color="#C7A76C" />
 
-      <Suspense fallback={null}>
-        <Stars radius={50} depth={20} count={800} factor={2} fade speed={0.5} />
+      <CameraRig progress={progress} />
+      <FogTuner progress={progress} />
 
-        <CameraRig progress={progress} />
-        <FogTuner progress={progress} />
+      {/* Building stays mounted; xray controls reveal */}
+      <Building xray={xray} />
 
-        {/* Building stays mounted; xray controls reveal */}
-        <Building xray={xray} />
+      {/* Heat/cool particles emerge in winter/summer scenes */}
+      {showParticles && (
+        <group position={[0, 1.0, 0]}>
+          <ParticleFlow
+            count={500}
+            color={particleColor}
+            speed={season === "winter" ? 0.6 : -0.4}
+            bounds={[2.5, 1.5, 1.5]}
+            size={0.025}
+            opacity={0.7}
+          />
+        </group>
+      )}
 
-        {/* Heat/cool particles emerge in winter/summer scenes */}
-        {showParticles && (
-          <group position={[0, 1.0, 0]}>
-            <ParticleFlow
-              count={500}
-              color={particleColor}
-              speed={season === "winter" ? 0.6 : -0.4}
-              bounds={[2.5, 1.5, 1.5]}
-              size={0.025}
-              opacity={0.7}
-            />
-          </group>
-        )}
-
-        {/* Exploded panel — fades in for scene 5 */}
-        {showPanel && (
+      {/* Exploded panel — fades in for scene 5 */}
+      {showPanel && (
+        <Suspense fallback={null}>
           <Float floatIntensity={0.3} rotationIntensity={0.1} speed={1.5}>
             <group position={[3.5, 3.0, 0]} scale={1.3}>
               <ExplodedPanel explode={panelExplode} />
             </group>
           </Float>
-        )}
+        </Suspense>
+      )}
+
+      {/* Decorative stars — wrapped separately so they can fail without blocking the scene */}
+      <Suspense fallback={null}>
+        <Stars radius={50} depth={20} count={600} factor={2} fade speed={0.5} />
       </Suspense>
     </Canvas>
   );
