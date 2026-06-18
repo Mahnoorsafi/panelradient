@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { CinematicJourney } from "@/components/three/cinematic-journey";
+import { ClientOnly } from "@/components/client-only";
 import { MorphText } from "@/components/morph-text";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowDown, Snowflake, Flame, Wind, Volume2, Leaf, Wifi } from "lucide-react";
@@ -47,8 +48,10 @@ export function CinematicHero() {
   return (
     <div ref={containerRef} className="relative" style={{ height: `${SCENES.length * 100}vh` }}>
       {/* Pinned canvas + overlay */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <CinematicJourney progress={progress} season={season} />
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#0a1f15]">
+        <ClientOnly>
+          <CinematicJourney progress={progress} season={season} />
+        </ClientOnly>
 
         {/* Vignette */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,#0E2A1D_100%)] opacity-70" />
