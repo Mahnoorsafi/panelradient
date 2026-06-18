@@ -112,26 +112,22 @@ export function CinematicJourney({ progress, season }: JourneyProps) {
     <Canvas
       shadows
       dpr={[1, reduced ? 1.25 : 1.6]}
-      camera={{ fov: 50, position: [0, 1.5, 6] }}
+      camera={{ fov: 45, position: [0, 1.5, 7] }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0 }}
     >
+      <fog attach="fog" args={["#0E2A1D", 8, 25]} />
       <color attach="background" args={["#0a1f15"]} />
 
-      <ambientLight intensity={1.0} />
+      <ambientLight intensity={0.7} />
       <directionalLight position={[5, 8, 4]} intensity={1.4} color="#E6D8C3" castShadow />
       <directionalLight position={[-6, 4, -2]} intensity={0.7} color="#1F7A53" />
       <pointLight position={[0, 2.5, 4]} intensity={0.8} color="#C7A76C" />
 
       <CameraRig progress={progress} />
+      <FogTuner progress={progress} />
 
-      {/* DEBUG sphere */}
-      <mesh position={[0, 1, 0]}>
-        <sphereGeometry args={[2.0, 32, 32]} />
-        <meshBasicMaterial color="#ff00ff" />
-      </mesh>
-
-      {/* Building stays mounted; xray controls reveal */}
+      {/* Building — main subject */}
       <Building xray={xray} />
 
       {/* Heat/cool particles emerge in winter/summer scenes */}
