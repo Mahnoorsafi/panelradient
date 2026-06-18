@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "howItWorks": "Fonctionnement",
+    "technology": "Technologie",
+    "applications": "Applications",
+    "projects": "Projets",
+    "configurator": "Configurateur",
+    "contact": "Contact",
+    "quote": "Demander un devis"
+  },
+  "hero": {
+    "eyebrow": "Contrôle climatique invisible",
+    "title": "Le confort devrait être invisible.",
+    "subtitle": "Panneaux rayonnants de chauffage et de refroidissement cachés dans les plafonds et les murs. Sans radiateurs. Sans ventilateurs. Sans bruit.",
+    "ctaExplore": "Découvrir la technologie",
+    "ctaCalculate": "Calculer votre projet",
+    "scroll": "Faire défiler pour entrer"
+  },
+  "scenes": {
+    "arrival": { "label": "01 — Arrivée", "headline": "Un bâtiment, avant qu'il ne parle." },
+    "xray": { "label": "02 — Rayons X", "headline": "Les murs se dissolvent. Le système apparaît." },
+    "winter": { "label": "03 — Hiver", "headline": "Une chaleur qui rayonne, pas qui souffle.", "body": "L'eau chaude circule dans la grille de panneaux cachée. La chaleur monte uniformément dans les meubles, les sols et la peau — sans ventilateurs, sans courants d'air, sans poussière." },
+    "summer": { "label": "04 — Été", "headline": "Un refroidissement qui absorbe la journée.", "body": "Les mêmes panneaux absorbent la chaleur de la pièce en été. Surfaces fraîches, air immobile, silence total." },
+    "panel": { "label": "05 — Panneau", "headline": "Cinq couches. Une seule machine silencieuse.", "layers": ["Plaque de plâtre coupe-feu", "Tuyaux d'eau avec barrière à oxygène", "Isolation EPS (haute densité)", "Raccords rapides", "Structure de montage"] },
+    "applications": { "label": "06 — Applications", "headline": "Conçu pour chaque espace.", "items": { "homes": "Maisons", "apartments": "Appartements", "hotels": "Hôtels", "offices": "Bureaux", "hospitals": "Hôpitaux", "schools": "Écoles", "restaurants": "Restaurants", "industrial": "Industriel" } },
+    "factory": { "label": "07 — Usine", "headline": "De la matière première à votre plafond.", "steps": ["Matières premières", "Fabrication de précision", "Contrôle qualité", "Livraison rapide", "Installation facile"] },
+    "configurator": { "label": "08 — Configurateur", "headline": "Votre bâtiment. Calculé en quelques secondes." }
+  },
+  "benefits": {
+    "title": "Conçu pour la performance. Pensé pour la vie.",
+    "items": {
+      "efficient": { "t": "Efficace énergétiquement", "d": "Jusqu'à 35% d'économies grâce à l'eau basse température." },
+      "invisible": { "t": "Confort invisible", "d": "Caché dans le plafond. Pas de radiateurs aux murs." },
+      "silent": { "t": "Fonctionnement silencieux", "d": "Pas de ventilateurs. Pas de compresseurs bruyants." },
+      "year": { "t": "Chauffage + refroidissement", "d": "Un système, quatre saisons. Bascule en un geste." },
+      "even": { "t": "Température uniforme", "d": "Confort homogène dans chaque coin de la pièce." },
+      "healthy": { "t": "Air sain", "d": "Pas de flux d'air forcé, moins de poussière et d'allergènes." }
+    }
+  },
+  "config": {
+    "title": "Calculateur énergétique IA",
+    "subtitle": "Parlez-nous de votre bâtiment. Nous modélisons les panneaux, la charge et les économies — instantanément.",
+    "buildingType": "Type de bâtiment",
+    "area": "Surface (m²)",
+    "ceiling": "Hauteur sous plafond (m)",
+    "insulation": "Niveau d'isolation",
+    "climate": "Climat",
+    "rooms": "Nombre de pièces",
+    "mode": "Système",
+    "types": { "house": "Maison", "apartment": "Appartement", "office": "Bureau", "hotel": "Hôtel", "hospital": "Hôpital", "school": "École" },
+    "insulationLevels": { "low": "Faible", "medium": "Moyen", "high": "Élevé", "passive": "Passif" },
+    "climates": { "mild": "Doux", "moderate": "Modéré", "cold": "Froid", "alpine": "Alpin" },
+    "modes": { "heat": "Chauffage seul", "cool": "Refroidissement seul", "both": "Chauffage + refroidissement" },
+    "results": {
+      "panels": "Panneaux requis",
+      "load": "Charge de pointe",
+      "savings": "Économies annuelles",
+      "cost": "Coût estimé",
+      "roi": "Période de retour",
+      "co2": "Réduction CO₂"
+    },
+    "calculate": "Calculer",
+    "aiTitle": "Recommandation IA",
+    "aiPending": "Génération de la recommandation personnalisée…",
+    "aiError": "Service IA indisponible. Les chiffres ci-dessus restent exacts.",
+    "requestQuote": "Demander un devis détaillé"
+  },
+  "contact": {
+    "title": "Construisons le confort ensemble.",
+    "subtitle": "Nos ingénieurs concevront le système pour votre bâtiment et vous enverront une proposition précise.",
+    "name": "Votre nom",
+    "email": "Adresse e-mail",
+    "project": "Type de projet",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "thanks": "Merci. Nous vous recontacterons sous 24 heures."
+  },
+  "footer": {
+    "tagline": "Chauffage et refroidissement rayonnants cachés pour un avenir confortable et durable.",
+    "quickLinks": "Liens rapides",
+    "resources": "Ressources",
+    "brochures": "Brochures",
+    "cad": "Fichiers CAD & BIM",
+    "install": "Guides d'installation",
+    "tech": "Données techniques",
+    "follow": "Suivez-nous",
+    "rights": "Tous droits réservés",
+    "madeIn": "Fabriqué en Roumanie"
+  }
+}

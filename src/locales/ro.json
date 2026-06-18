@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "Acasă",
+    "howItWorks": "Cum funcționează",
+    "technology": "Tehnologie",
+    "applications": "Aplicații",
+    "projects": "Proiecte",
+    "configurator": "Configurator",
+    "contact": "Contact",
+    "quote": "Cere o ofertă"
+  },
+  "hero": {
+    "eyebrow": "Control climatic invizibil",
+    "title": "Confortul ar trebui să fie invizibil.",
+    "subtitle": "Panouri radiante de încălzire și răcire ascunse în tavane și pereți. Fără calorifere. Fără ventilatoare. Fără zgomot.",
+    "ctaExplore": "Explorează tehnologia",
+    "ctaCalculate": "Calculează proiectul tău",
+    "scroll": "Derulează pentru a intra"
+  },
+  "scenes": {
+    "arrival": { "label": "01 — Sosire", "headline": "O clădire, înainte să vorbească." },
+    "xray": { "label": "02 — Radiografie", "headline": "Pereții se dizolvă. Sistemul apare." },
+    "winter": { "label": "03 — Iarnă", "headline": "Căldură care radiază, nu suflă.", "body": "Apa caldă circulă prin rețeaua ascunsă de panouri. Căldura urcă uniform în mobilier, podele și piele — fără ventilatoare, fără curenți, fără praf." },
+    "summer": { "label": "04 — Vară", "headline": "Răcire care absoarbe ziua.", "body": "Aceleași panouri absorb căldura camerei vara. Suprafețe reci, aer nemișcat, liniște totală." },
+    "panel": { "label": "05 — Panou", "headline": "Cinci straturi. O singură mașină silențioasă.", "layers": ["Placă de gips rezistentă la foc", "Țevi de apă cu barieră de oxigen", "Izolație EPS (densitate înaltă)", "Conectori rapizi", "Structură de montaj"] },
+    "applications": { "label": "06 — Aplicații", "headline": "Construit pentru fiecare spațiu.", "items": { "homes": "Case", "apartments": "Apartamente", "hotels": "Hoteluri", "offices": "Birouri", "hospitals": "Spitale", "schools": "Școli", "restaurants": "Restaurante", "industrial": "Industrial" } },
+    "factory": { "label": "07 — Fabrică", "headline": "De la materie primă la tavanul tău.", "steps": ["Materii prime", "Producție de precizie", "Testare calitate", "Livrare rapidă", "Instalare ușoară"] },
+    "configurator": { "label": "08 — Configurator", "headline": "Clădirea ta. Calculată în secunde." }
+  },
+  "benefits": {
+    "title": "Inginerie pentru performanță. Design pentru viață.",
+    "items": {
+      "efficient": { "t": "Eficient energetic", "d": "Până la 35% mai puțină energie cu apă la temperatură joasă." },
+      "invisible": { "t": "Confort invizibil", "d": "Ascuns în tavan. Fără calorifere pe pereți." },
+      "silent": { "t": "Funcționare silențioasă", "d": "Fără ventilatoare. Fără compresoare zgomotoase." },
+      "year": { "t": "Încălzire + răcire", "d": "Un sistem, patru anotimpuri. Comutare cu o atingere." },
+      "even": { "t": "Temperatură uniformă", "d": "Confort uniform în fiecare colț al camerei." },
+      "healthy": { "t": "Aer sănătos", "d": "Fără curenți forțați înseamnă mai puțin praf și alergeni." }
+    }
+  },
+  "config": {
+    "title": "Calculator energetic AI",
+    "subtitle": "Spune-ne despre clădirea ta. Modelăm panourile, sarcina și economiile — instant.",
+    "buildingType": "Tip clădire",
+    "area": "Suprafață (m²)",
+    "ceiling": "Înălțime tavan (m)",
+    "insulation": "Nivel izolație",
+    "climate": "Climă",
+    "rooms": "Număr camere",
+    "mode": "Sistem",
+    "types": { "house": "Casă", "apartment": "Apartament", "office": "Birou", "hotel": "Hotel", "hospital": "Spital", "school": "Școală" },
+    "insulationLevels": { "low": "Scăzut", "medium": "Mediu", "high": "Înalt", "passive": "Pasiv" },
+    "climates": { "mild": "Blând", "moderate": "Moderat", "cold": "Rece", "alpine": "Alpin" },
+    "modes": { "heat": "Doar încălzire", "cool": "Doar răcire", "both": "Încălzire + răcire" },
+    "results": {
+      "panels": "Panouri necesare",
+      "load": "Sarcină de vârf",
+      "savings": "Economii anuale",
+      "cost": "Cost estimat",
+      "roi": "Perioadă de recuperare",
+      "co2": "Reducere CO₂"
+    },
+    "calculate": "Calculează",
+    "aiTitle": "Recomandare AI",
+    "aiPending": "Se generează recomandarea personalizată…",
+    "aiError": "Nu s-a putut contacta serviciul AI. Cifrele de mai sus rămân corecte.",
+    "requestQuote": "Solicită o ofertă detaliată"
+  },
+  "contact": {
+    "title": "Să construim confortul împreună.",
+    "subtitle": "Inginerii noștri vor proiecta sistemul pentru clădirea ta și vor trimite o propunere precisă.",
+    "name": "Numele tău",
+    "email": "Adresa de email",
+    "project": "Tip proiect",
+    "message": "Mesaj",
+    "send": "Trimite mesaj",
+    "thanks": "Mulțumim. Vă contactăm în 24 de ore."
+  },
+  "footer": {
+    "tagline": "Încălzire și răcire radiantă ascunsă pentru un viitor confortabil și sustenabil.",
+    "quickLinks": "Linkuri rapide",
+    "resources": "Resurse",
+    "brochures": "Broșuri",
+    "cad": "Fișiere CAD & BIM",
+    "install": "Ghiduri de instalare",
+    "tech": "Date tehnice",
+    "follow": "Urmărește-ne",
+    "rights": "Toate drepturile rezervate",
+    "madeIn": "Făcut în România"
+  }
+}

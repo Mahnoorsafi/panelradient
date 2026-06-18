@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "Start",
+    "howItWorks": "So funktioniert es",
+    "technology": "Technologie",
+    "applications": "Anwendungen",
+    "projects": "Projekte",
+    "configurator": "Konfigurator",
+    "contact": "Kontakt",
+    "quote": "Angebot anfordern"
+  },
+  "hero": {
+    "eyebrow": "Unsichtbare Klimatisierung",
+    "title": "Komfort sollte unsichtbar sein.",
+    "subtitle": "Strahlungspaneele zum Heizen und Kühlen, verborgen in Decken und Wänden. Keine Heizkörper. Keine Lüfter. Kein Lärm.",
+    "ctaExplore": "Technologie entdecken",
+    "ctaCalculate": "Projekt berechnen",
+    "scroll": "Scrollen zum Eintreten"
+  },
+  "scenes": {
+    "arrival": { "label": "01 — Ankunft", "headline": "Ein Gebäude, bevor es spricht." },
+    "xray": { "label": "02 — Röntgenblick", "headline": "Wände lösen sich auf. Das System erscheint." },
+    "winter": { "label": "03 — Winter", "headline": "Wärme, die strahlt, nicht bläst.", "body": "Warmwasser zirkuliert durch das verborgene Paneelraster. Wärme steigt gleichmäßig in Möbel, Böden und Haut — ohne Lüfter, ohne Zugluft, ohne Staub." },
+    "summer": { "label": "04 — Sommer", "headline": "Kühlung, die den Tag absorbiert.", "body": "Dieselben Paneele nehmen im Sommer die Raumwärme auf. Kühle Flächen, ruhige Luft, völlige Stille." },
+    "panel": { "label": "05 — Paneel", "headline": "Fünf Schichten. Eine leise Maschine.", "layers": ["Feuerfeste Gipsplatte", "Wasserrohre mit Sauerstoffsperre", "EPS-Dämmung (Hochdichte)", "Schnellverbinder", "Montagestruktur"] },
+    "applications": { "label": "06 — Anwendungen", "headline": "Gebaut für jeden Raum.", "items": { "homes": "Häuser", "apartments": "Wohnungen", "hotels": "Hotels", "offices": "Büros", "hospitals": "Krankenhäuser", "schools": "Schulen", "restaurants": "Restaurants", "industrial": "Industrie" } },
+    "factory": { "label": "07 — Fabrik", "headline": "Vom Rohstoff zu Ihrer Decke.", "steps": ["Rohmaterialien", "Präzisionsfertigung", "Qualitätsprüfung", "Schnelle Lieferung", "Einfache Installation"] },
+    "configurator": { "label": "08 — Konfigurator", "headline": "Ihr Gebäude. In Sekunden berechnet." }
+  },
+  "benefits": {
+    "title": "Konstruiert für Leistung. Gestaltet für das Leben.",
+    "items": {
+      "efficient": { "t": "Energieeffizient", "d": "Bis zu 35% weniger Energie durch Niedertemperaturwasser." },
+      "invisible": { "t": "Unsichtbarer Komfort", "d": "In der Decke verborgen. Keine Heizkörper an den Wänden." },
+      "silent": { "t": "Leiser Betrieb", "d": "Keine Lüfter. Keine summenden Kompressoren." },
+      "year": { "t": "Heizen + Kühlen", "d": "Ein System, vier Jahreszeiten. Umschalten mit einem Tipp." },
+      "even": { "t": "Gleichmäßige Temperatur", "d": "Einheitlicher Komfort in jeder Ecke." },
+      "healthy": { "t": "Gesunde Luft", "d": "Keine Zwangsluft heißt weniger Staub und Allergene." }
+    }
+  },
+  "config": {
+    "title": "KI-Energierechner",
+    "subtitle": "Erzählen Sie uns von Ihrem Gebäude. Wir modellieren Paneele, Last und Einsparungen — sofort.",
+    "buildingType": "Gebäudetyp",
+    "area": "Fläche (m²)",
+    "ceiling": "Deckenhöhe (m)",
+    "insulation": "Dämmungsniveau",
+    "climate": "Klima",
+    "rooms": "Anzahl Räume",
+    "mode": "System",
+    "types": { "house": "Haus", "apartment": "Wohnung", "office": "Büro", "hotel": "Hotel", "hospital": "Krankenhaus", "school": "Schule" },
+    "insulationLevels": { "low": "Niedrig", "medium": "Mittel", "high": "Hoch", "passive": "Passiv" },
+    "climates": { "mild": "Mild", "moderate": "Moderat", "cold": "Kalt", "alpine": "Alpin" },
+    "modes": { "heat": "Nur Heizen", "cool": "Nur Kühlen", "both": "Heizen + Kühlen" },
+    "results": {
+      "panels": "Benötigte Paneele",
+      "load": "Spitzenlast",
+      "savings": "Jährliche Einsparung",
+      "cost": "Geschätzte Kosten",
+      "roi": "Amortisationszeit",
+      "co2": "CO₂-Reduktion"
+    },
+    "calculate": "Berechnen",
+    "aiTitle": "KI-Empfehlung",
+    "aiPending": "Maßgeschneiderte Empfehlung wird erstellt…",
+    "aiError": "KI-Dienst nicht erreichbar. Die Zahlen oben bleiben korrekt.",
+    "requestQuote": "Detailliertes Angebot anfordern"
+  },
+  "contact": {
+    "title": "Bauen wir gemeinsam Komfort.",
+    "subtitle": "Unsere Ingenieure entwerfen das System für Ihr Gebäude und senden ein präzises Angebot zurück.",
+    "name": "Ihr Name",
+    "email": "E-Mail-Adresse",
+    "project": "Projekttyp",
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "thanks": "Vielen Dank. Wir melden uns innerhalb von 24 Stunden."
+  },
+  "footer": {
+    "tagline": "Verborgene Strahlungsheizung und -kühlung für eine komfortable, nachhaltige Zukunft.",
+    "quickLinks": "Schnelllinks",
+    "resources": "Ressourcen",
+    "brochures": "Broschüren",
+    "cad": "CAD & BIM-Dateien",
+    "install": "Installationsanleitungen",
+    "tech": "Technische Daten",
+    "follow": "Folgen Sie uns",
+    "rights": "Alle Rechte vorbehalten",
+    "madeIn": "Hergestellt in Rumänien"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "howItWorks": "Cómo funciona",
+    "technology": "Tecnología",
+    "applications": "Aplicaciones",
+    "projects": "Proyectos",
+    "configurator": "Configurador",
+    "contact": "Contacto",
+    "quote": "Solicitar presupuesto"
+  },
+  "hero": {
+    "eyebrow": "Control climático invisible",
+    "title": "El confort debería ser invisible.",
+    "subtitle": "Paneles radiantes de calefacción y refrigeración ocultos en techos y paredes. Sin radiadores. Sin ventiladores. Sin ruido.",
+    "ctaExplore": "Explorar la tecnología",
+    "ctaCalculate": "Calcular tu proyecto",
+    "scroll": "Desliza para entrar"
+  },
+  "scenes": {
+    "arrival": { "label": "01 — Llegada", "headline": "Un edificio, antes de hablar." },
+    "xray": { "label": "02 — Rayos X", "headline": "Las paredes se disuelven. El sistema aparece." },
+    "winter": { "label": "03 — Invierno", "headline": "Calor que irradia, no sopla.", "body": "El agua caliente circula por la rejilla de paneles oculta. El calor sube uniformemente a muebles, suelos y piel — sin ventiladores, sin corrientes, sin polvo." },
+    "summer": { "label": "04 — Verano", "headline": "Refrigeración que absorbe el día.", "body": "Los mismos paneles absorben el calor de la sala en verano. Superficies frescas, aire quieto, silencio total." },
+    "panel": { "label": "05 — Panel", "headline": "Cinco capas. Una sola máquina silenciosa.", "layers": ["Placa de yeso ignífuga", "Tubos de agua con barrera de oxígeno", "Aislamiento EPS (alta densidad)", "Conectores rápidos", "Estructura de montaje"] },
+    "applications": { "label": "06 — Aplicaciones", "headline": "Diseñado para cada espacio.", "items": { "homes": "Casas", "apartments": "Apartamentos", "hotels": "Hoteles", "offices": "Oficinas", "hospitals": "Hospitales", "schools": "Escuelas", "restaurants": "Restaurantes", "industrial": "Industrial" } },
+    "factory": { "label": "07 — Fábrica", "headline": "De la materia prima a tu techo.", "steps": ["Materias primas", "Fabricación de precisión", "Control de calidad", "Entrega rápida", "Instalación sencilla"] },
+    "configurator": { "label": "08 — Configurador", "headline": "Tu edificio. Calculado en segundos." }
+  },
+  "benefits": {
+    "title": "Diseñado para el rendimiento. Pensado para la vida.",
+    "items": {
+      "efficient": { "t": "Eficiencia energética", "d": "Hasta 35% menos energía con agua a baja temperatura." },
+      "invisible": { "t": "Confort invisible", "d": "Oculto en el techo. Sin radiadores en las paredes." },
+      "silent": { "t": "Funcionamiento silencioso", "d": "Sin ventiladores. Sin compresores ruidosos." },
+      "year": { "t": "Calefacción + refrigeración", "d": "Un sistema, cuatro estaciones. Cambia con un toque." },
+      "even": { "t": "Temperatura uniforme", "d": "Confort homogéneo en cada rincón de la sala." },
+      "healthy": { "t": "Aire saludable", "d": "Sin flujo de aire forzado, menos polvo y alérgenos." }
+    }
+  },
+  "config": {
+    "title": "Calculadora energética con IA",
+    "subtitle": "Cuéntanos sobre tu edificio. Modelamos paneles, carga y ahorros — al instante.",
+    "buildingType": "Tipo de edificio",
+    "area": "Superficie (m²)",
+    "ceiling": "Altura del techo (m)",
+    "insulation": "Nivel de aislamiento",
+    "climate": "Clima",
+    "rooms": "Número de habitaciones",
+    "mode": "Sistema",
+    "types": { "house": "Casa", "apartment": "Apartamento", "office": "Oficina", "hotel": "Hotel", "hospital": "Hospital", "school": "Escuela" },
+    "insulationLevels": { "low": "Bajo", "medium": "Medio", "high": "Alto", "passive": "Pasivo" },
+    "climates": { "mild": "Suave", "moderate": "Moderado", "cold": "Frío", "alpine": "Alpino" },
+    "modes": { "heat": "Solo calefacción", "cool": "Solo refrigeración", "both": "Calefacción + refrigeración" },
+    "results": {
+      "panels": "Paneles necesarios",
+      "load": "Carga máxima",
+      "savings": "Ahorro anual",
+      "cost": "Coste estimado",
+      "roi": "Periodo de retorno",
+      "co2": "Reducción CO₂"
+    },
+    "calculate": "Calcular",
+    "aiTitle": "Recomendación IA",
+    "aiPending": "Generando recomendación personalizada…",
+    "aiError": "Servicio IA no disponible. Las cifras de arriba siguen siendo precisas.",
+    "requestQuote": "Solicitar presupuesto detallado"
+  },
+  "contact": {
+    "title": "Construyamos el confort juntos.",
+    "subtitle": "Nuestros ingenieros diseñarán el sistema para tu edificio y enviarán una propuesta precisa.",
+    "name": "Tu nombre",
+    "email": "Dirección de email",
+    "project": "Tipo de proyecto",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "thanks": "Gracias. Te contactaremos en 24 horas."
+  },
+  "footer": {
+    "tagline": "Calefacción y refrigeración radiante oculta para un futuro cómodo y sostenible.",
+    "quickLinks": "Enlaces rápidos",
+    "resources": "Recursos",
+    "brochures": "Folletos",
+    "cad": "Archivos CAD & BIM",
+    "install": "Guías de instalación",
+    "tech": "Datos técnicos",
+    "follow": "Síguenos",
+    "rights": "Todos los derechos reservados",
+    "madeIn": "Hecho en Rumanía"
+  }
+}

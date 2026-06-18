@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "Home",
+    "howItWorks": "Come funziona",
+    "technology": "Tecnologia",
+    "applications": "Applicazioni",
+    "projects": "Progetti",
+    "configurator": "Configuratore",
+    "contact": "Contatti",
+    "quote": "Richiedi preventivo"
+  },
+  "hero": {
+    "eyebrow": "Controllo climatico invisibile",
+    "title": "Il comfort dovrebbe essere invisibile.",
+    "subtitle": "Pannelli radianti per riscaldamento e raffrescamento nascosti in soffitti e pareti. Niente radiatori. Niente ventilatori. Niente rumore.",
+    "ctaExplore": "Esplora la tecnologia",
+    "ctaCalculate": "Calcola il tuo progetto",
+    "scroll": "Scorri per entrare"
+  },
+  "scenes": {
+    "arrival": { "label": "01 — Arrivo", "headline": "Un edificio, prima che parli." },
+    "xray": { "label": "02 — Raggi X", "headline": "Le pareti si dissolvono. Il sistema appare." },
+    "winter": { "label": "03 — Inverno", "headline": "Calore che irradia, non soffia.", "body": "L'acqua calda circola attraverso la griglia di pannelli nascosta. Il calore sale uniformemente in mobili, pavimenti e pelle — senza ventilatori, senza correnti, senza polvere." },
+    "summer": { "label": "04 — Estate", "headline": "Raffrescamento che assorbe il giorno.", "body": "Gli stessi pannelli assorbono il calore della stanza in estate. Superfici fresche, aria immobile, silenzio totale." },
+    "panel": { "label": "05 — Pannello", "headline": "Cinque strati. Una sola macchina silenziosa.", "layers": ["Cartongesso ignifugo", "Tubi acqua con barriera ossigeno", "Isolamento EPS (alta densità)", "Raccordi rapidi", "Struttura di montaggio"] },
+    "applications": { "label": "06 — Applicazioni", "headline": "Costruito per ogni spazio.", "items": { "homes": "Case", "apartments": "Appartamenti", "hotels": "Hotel", "offices": "Uffici", "hospitals": "Ospedali", "schools": "Scuole", "restaurants": "Ristoranti", "industrial": "Industriale" } },
+    "factory": { "label": "07 — Fabbrica", "headline": "Dalla materia prima al tuo soffitto.", "steps": ["Materie prime", "Produzione di precisione", "Test qualità", "Consegna rapida", "Installazione facile"] },
+    "configurator": { "label": "08 — Configuratore", "headline": "Il tuo edificio. Calcolato in pochi secondi." }
+  },
+  "benefits": {
+    "title": "Progettato per la performance. Disegnato per la vita.",
+    "items": {
+      "efficient": { "t": "Efficienza energetica", "d": "Fino al 35% di risparmio con acqua a bassa temperatura." },
+      "invisible": { "t": "Comfort invisibile", "d": "Nascosto nel soffitto. Niente radiatori alle pareti." },
+      "silent": { "t": "Funzionamento silenzioso", "d": "Senza ventilatori. Senza compressori rumorosi." },
+      "year": { "t": "Caldo + freddo", "d": "Un sistema, quattro stagioni. Cambia con un tocco." },
+      "even": { "t": "Temperatura uniforme", "d": "Comfort omogeneo in ogni angolo della stanza." },
+      "healthy": { "t": "Aria sana", "d": "Niente aria forzata significa meno polvere e allergeni." }
+    }
+  },
+  "config": {
+    "title": "Calcolatore energetico AI",
+    "subtitle": "Raccontaci del tuo edificio. Modelliamo pannelli, carico e risparmi — all'istante.",
+    "buildingType": "Tipo di edificio",
+    "area": "Superficie (m²)",
+    "ceiling": "Altezza soffitto (m)",
+    "insulation": "Livello isolamento",
+    "climate": "Clima",
+    "rooms": "Numero stanze",
+    "mode": "Sistema",
+    "types": { "house": "Casa", "apartment": "Appartamento", "office": "Ufficio", "hotel": "Hotel", "hospital": "Ospedale", "school": "Scuola" },
+    "insulationLevels": { "low": "Basso", "medium": "Medio", "high": "Alto", "passive": "Passivo" },
+    "climates": { "mild": "Mite", "moderate": "Moderato", "cold": "Freddo", "alpine": "Alpino" },
+    "modes": { "heat": "Solo riscaldamento", "cool": "Solo raffrescamento", "both": "Riscaldamento + raffrescamento" },
+    "results": {
+      "panels": "Pannelli necessari",
+      "load": "Carico di picco",
+      "savings": "Risparmio annuale",
+      "cost": "Costo stimato",
+      "roi": "Tempo di ritorno",
+      "co2": "Riduzione CO₂"
+    },
+    "calculate": "Calcola",
+    "aiTitle": "Raccomandazione AI",
+    "aiPending": "Generazione raccomandazione personalizzata…",
+    "aiError": "Servizio AI non raggiungibile. I numeri sopra restano accurati.",
+    "requestQuote": "Richiedi preventivo dettagliato"
+  },
+  "contact": {
+    "title": "Costruiamo il comfort insieme.",
+    "subtitle": "I nostri ingegneri progetteranno il sistema per il tuo edificio e invieranno una proposta precisa.",
+    "name": "Il tuo nome",
+    "email": "Indirizzo email",
+    "project": "Tipo di progetto",
+    "message": "Messaggio",
+    "send": "Invia messaggio",
+    "thanks": "Grazie. Ti contatteremo entro 24 ore."
+  },
+  "footer": {
+    "tagline": "Riscaldamento e raffrescamento radiante nascosto per un futuro confortevole e sostenibile.",
+    "quickLinks": "Link rapidi",
+    "resources": "Risorse",
+    "brochures": "Brochure",
+    "cad": "File CAD & BIM",
+    "install": "Guide installazione",
+    "tech": "Dati tecnici",
+    "follow": "Seguici",
+    "rights": "Tutti i diritti riservati",
+    "madeIn": "Fatto in Romania"
+  }
+}
