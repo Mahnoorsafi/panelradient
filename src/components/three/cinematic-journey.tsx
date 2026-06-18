@@ -127,6 +127,12 @@ export function CinematicJourney({ progress, season }: JourneyProps) {
       <CameraRig progress={progress} />
       <FogTuner progress={progress} />
 
+      {/* DEBUG sphere */}
+      <mesh position={[0, 1, 0]}>
+        <sphereGeometry args={[1.5, 32, 32]} />
+        <meshBasicMaterial color="#ff00ff" />
+      </mesh>
+
       {/* Building stays mounted; xray controls reveal */}
       <Building xray={xray} />
 
