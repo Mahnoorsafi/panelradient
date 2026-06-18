@@ -1,29 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CinematicHero, BenefitsStrip } from "@/components/cinematic-hero";
+import { Configurator } from "@/components/configurator";
+import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Panel Radiant — Invisible Climate Control" },
+      { name: "description", content: "Hidden radiant heating and cooling panels for ceilings and walls. Premium European engineering. Travel through the system in a cinematic 3D journey." },
+      { property: "og:title", content: "Panel Radiant — Invisible Climate Control" },
+      { property: "og:description", content: "Hidden radiant heating and cooling panels for ceilings and walls. Travel through the system in a cinematic 3D journey." },
     ],
   }),
-  component: Index,
+  component: IndexPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function IndexPage() {
+  const { t } = useTranslation();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <CinematicHero />
+      <BenefitsStrip />
+
+      <section id="config" className="px-6 py-24 lg:px-10">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="mb-12 max-w-2xl">
+            <div className="text-[10px] uppercase tracking-[0.35em] text-accent/70 font-mono mb-3">AI PROJECT CALCULATOR</div>
+            <h2 className="font-display text-4xl leading-tight md:text-5xl heading-gradient">{t("config.title")}</h2>
+            <p className="mt-4 text-base text-foreground/60">{t("config.subtitle")}</p>
+          </div>
+          <Configurator />
+        </div>
+      </section>
+    </>
   );
 }
