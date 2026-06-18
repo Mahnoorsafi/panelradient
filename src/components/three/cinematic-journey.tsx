@@ -116,16 +116,16 @@ export function CinematicJourney({ progress, season }: JourneyProps) {
       gl={{ antialias: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0 }}
     >
-      <fog attach="fog" args={["#0E2A1D", 4, 20]} />
+      <fog attach="fog" args={["#0E2A1D", 6, 22]} />
       <color attach="background" args={["#0a1f15"]} />
 
-      <ambientLight intensity={0.18} />
-      <directionalLight position={[5, 8, 4]} intensity={0.6} color="#C7A76C" castShadow />
-      <directionalLight position={[-6, 4, -2]} intensity={0.3} color="#1F7A53" />
+      <ambientLight intensity={0.55} />
+      <directionalLight position={[5, 8, 4]} intensity={1.4} color="#E6D8C3" castShadow />
+      <directionalLight position={[-6, 4, -2]} intensity={0.7} color="#1F7A53" />
+      <pointLight position={[0, 2.5, 4]} intensity={0.8} color="#C7A76C" />
 
       <Suspense fallback={null}>
-        <Stars radius={50} depth={20} count={1200} factor={2} fade speed={0.5} />
-        <Environment preset="night" />
+        <Stars radius={50} depth={20} count={800} factor={2} fade speed={0.5} />
 
         <CameraRig progress={progress} />
         <FogTuner progress={progress} />
