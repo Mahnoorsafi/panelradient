@@ -51,9 +51,9 @@ export function CinematicHero() {
         <CinematicJourney progress={progress} season={season} />
 
         {/* Vignette */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#0E2A1D_95%)]" />
-
-        {/* Scan line over the whole canvas */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,#0E2A1D_100%)] opacity-70" />
+        {/* Right-side gradient for text legibility on hero */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-[55%] bg-gradient-to-r from-background/85 via-background/40 to-transparent lg:w-[45%]" />
         <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-20">
           <div className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent" style={{ top: `${(progress * 100) % 100}%` }} />
         </div>
