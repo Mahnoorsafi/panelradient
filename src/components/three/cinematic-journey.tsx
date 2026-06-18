@@ -83,8 +83,6 @@ function CameraRig({ progress }: { progress: number }) {
 }
 
 function FogTuner({ progress }: { progress: number }) {
-  const { scene } = require("@react-three/fiber").useThree();
-  void scene;
   useFrame(({ scene }) => {
     if (!scene.fog) return;
     const fog = scene.fog as THREE.Fog;
