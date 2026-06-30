@@ -5,9 +5,15 @@
     "technology": "Tehnologie",
     "applications": "Aplicații",
     "projects": "Proiecte",
+    "blog": "Blog",
     "configurator": "Configurator",
     "contact": "Contact",
     "quote": "Cere o ofertă"
+  },
+  "blog": {
+    "eyebrow": "BLOG · ȘTIRI · CLIMĂ",
+    "title": "Marea Britanie reconsideră aerul condiționat. Noi avem deja răspunsul.",
+    "subtitle": "Valuri de căldură record împing Europa să pună sub semnul întrebării aerul condiționat convențional. Panourile radiante de tavan cu apă folosesc cu până la 35% mai puțină energie — silențios."
   },
   "hero": {
     "eyebrow": "Control climatic invizibil",

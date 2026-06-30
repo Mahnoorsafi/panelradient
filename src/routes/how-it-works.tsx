@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useTranslation } from "react-i18next";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Environment } from "@react-three/drei";
 import { Suspense, useState } from "react";
 import { Building } from "@/components/three/building";
 import { ParticleFlow } from "@/components/three/particle-flow";
 import { Snowflake, Flame } from "lucide-react";
+import { InstallationVideo } from "@/components/installation-video";
 
 export const Route = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [
-      { title: "How It Works — Panel Radiant" },
+      { title: "How It Works — PanelRadient" },
       { name: "description", content: "Warm water circulates through hidden ceiling panels. Heat radiates evenly into furniture, floors and people. Reverse the flow in summer for silent cooling." },
-      { property: "og:title", content: "How It Works — Panel Radiant" },
+      { property: "og:title", content: "How It Works — PanelRadient" },
       { property: "og:description", content: "Hidden radiant ceiling panels. Heat and cool with the same system." },
     ],
   }),
@@ -20,7 +20,6 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 function HowItWorksPage() {
-  const { t } = useTranslation();
   const [season, setSeason] = useState<"winter" | "summer">("winter");
 
   return (
@@ -92,6 +91,20 @@ function HowItWorksPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Real installation footage */}
+      <section className="px-6 py-16 lg:px-10">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="mb-10 max-w-2xl">
+            <div className="text-[10px] uppercase tracking-[0.35em] text-accent/70 font-mono mb-3">REAL INSTALLATION</div>
+            <h2 className="font-display text-4xl heading-gradient">Watch it go in</h2>
+            <p className="mt-4 text-base text-foreground/60">
+              A complete 100 m² home installation takes approximately 10 days from first panel to final pressure test. See the process.
+            </p>
+          </div>
+          <InstallationVideo />
         </div>
       </section>
 

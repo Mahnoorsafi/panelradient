@@ -5,9 +5,15 @@
     "technology": "Technologie",
     "applications": "Anwendungen",
     "projects": "Projekte",
+    "blog": "Blog",
     "configurator": "Konfigurator",
     "contact": "Kontakt",
     "quote": "Angebot anfordern"
+  },
+  "blog": {
+    "eyebrow": "BLOG · NACHRICHTEN · KLIMA",
+    "title": "Das UK überdenkt Klimaanlagen. Wir haben die Antwort.",
+    "subtitle": "Rekordhitzewellen bringen Europa dazu, konventionelle Klimaanlagen in Frage zu stellen. Versteckte Wasserstrahlungspaneele verbrauchen bis zu 35% weniger Energie — geräuschlos."
   },
   "hero": {
     "eyebrow": "Unsichtbare Klimatisierung",

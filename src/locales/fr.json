@@ -5,9 +5,15 @@
     "technology": "Technologie",
     "applications": "Applications",
     "projects": "Projets",
+    "blog": "Blog",
     "configurator": "Configurateur",
     "contact": "Contact",
     "quote": "Demander un devis"
+  },
+  "blog": {
+    "eyebrow": "BLOG · ACTUALITÉS · CLIMAT",
+    "title": "Le Royaume-Uni repense la climatisation. Nous avons déjà la réponse.",
+    "subtitle": "Des vagues de chaleur record poussent l'Europe à remettre en question la climatisation conventionnelle. Des panneaux rayonnants plafonniers à eau utilisent jusqu'à 35% moins d'énergie — silencieusement."
   },
   "hero": {
     "eyebrow": "Contrôle climatique invisible",

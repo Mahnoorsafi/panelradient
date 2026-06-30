@@ -5,9 +5,15 @@
     "technology": "Tecnologia",
     "applications": "Applicazioni",
     "projects": "Progetti",
+    "blog": "Blog",
     "configurator": "Configuratore",
     "contact": "Contatti",
     "quote": "Richiedi preventivo"
+  },
+  "blog": {
+    "eyebrow": "BLOG · NOTIZIE · CLIMA",
+    "title": "Il Regno Unito ripensa il condizionamento dell'aria. Noi abbiamo già la risposta.",
+    "subtitle": "Ondate di calore record spingono l'Europa a mettere in discussione l'aria condizionata convenzionale. I pannelli radianti a soffitto ad acqua usano fino al 35% meno energia — silenziosamente."
   },
   "hero": {
     "eyebrow": "Controllo climatico invisibile",

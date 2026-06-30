@@ -5,9 +5,15 @@
     "technology": "Tecnología",
     "applications": "Aplicaciones",
     "projects": "Proyectos",
+    "blog": "Blog",
     "configurator": "Configurador",
     "contact": "Contacto",
     "quote": "Solicitar presupuesto"
+  },
+  "blog": {
+    "eyebrow": "BLOG · NOTICIAS · CLIMA",
+    "title": "El Reino Unido replantea el aire acondicionado. Ya tenemos la respuesta.",
+    "subtitle": "Las olas de calor récord están empujando a Europa a cuestionar el aire acondicionado convencional. Los paneles radiantes de techo de agua usan hasta un 35% menos de energía — silenciosamente."
   },
   "hero": {
     "eyebrow": "Control climático invisible",
