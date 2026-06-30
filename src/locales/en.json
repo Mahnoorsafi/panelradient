@@ -5,9 +5,15 @@
     "technology": "Technology",
     "applications": "Applications",
     "projects": "Projects",
+    "blog": "Blog",
     "configurator": "Configurator",
     "contact": "Contact",
     "quote": "Get a Quote"
+  },
+  "blog": {
+    "eyebrow": "BLOG · NEWS · CLIMATE",
+    "title": "The UK is rethinking air conditioning. We already have the answer.",
+    "subtitle": "Record heatwaves are pushing Europe to question conventional AC. Hidden water radiant ceiling panels use up to 35% less energy — silently."
   },
   "hero": {
     "eyebrow": "Invisible Climate Control",

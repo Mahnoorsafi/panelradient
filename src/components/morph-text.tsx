@@ -54,6 +54,6 @@ export function MorphText({ text, className, duration = 600, as: Tag = "span" }:
     };
   }, [text, duration]);
 
-  const Component = Tag as React.ElementType;
+  const Component: any = Tag;
   return <Component className={className}>{display}</Component>;
 }
