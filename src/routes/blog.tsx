@@ -1,57 +1,41 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Newspaper, Flame, Droplets, ArrowRight } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { useState, useEffect } from "react";
+import { Newspaper, ArrowRight, Loader2, MessageCircle, Send, ChevronLeft, Image as ImageIcon } from "lucide-react";
 import { MorphText } from "@/components/morph-text";
 import { useTranslation } from "react-i18next";
+import { getPosts } from "@/lib/blog.server";
+import { getApprovedComments, submitComment } from "@/lib/comments.server";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Blog & News — Panel Radiant" },
+      { title: "Blog & News — PanelRadient" },
       { name: "description", content: "UK heatwaves, the debate around banning air conditioning, and how water-based radiant ceiling panels offer a quieter, more efficient alternative." },
-      { property: "og:title", content: "The UK is rethinking air conditioning — and we have the answer" },
-      { property: "og:description", content: "Why hidden water radiant ceiling panels outperform electric AC during record European heatwaves." },
     ],
   }),
   component: BlogPage,
 });
 
-const POSTS = [
-  {
-    tag: "INDUSTRY · CLIMATE POLICY",
-    title: "Why the UK is rethinking air conditioning during the 2026 heatwaves",
-    excerpt:
-      "Record-breaking summer temperatures across the UK have reopened the debate over conventional air conditioning. AC units consume large amounts of electricity, vent hot air into already overheating cities, and produce significant indirect CO₂ emissions. Several outlets and policy briefings have begun questioning whether the country should incentivise — or even restrict — new residential AC installations in favour of low-carbon cooling alternatives.",
-    body: [
-      "The UK is not built for heat. Most of the housing stock was designed to retain warmth, not shed it. As 40 °C summers become regular, families are buying split-unit air conditioners by the millions — devices that draw 1.5–3 kW each, push warm exhaust into already overheating streets, and rely on refrigerants with a high global warming potential.",
-      "This is why journalists, climate researchers and policy-makers across the UK and EU are openly discussing limits on conventional AC: caps on refrigerants, mandatory efficiency labels, building-code incentives for passive cooling, and stricter rules around heat-pump retrofits.",
-      "The conversation is not anti-cooling. It is anti-waste. The question being asked is simple: can we cool a home without burning more power and dumping more heat outside?",
-    ],
-    answer: {
-      title: "Our answer: water, not air. Hidden in the ceiling.",
-      points: [
-        "Our radiant panels are installed inside the ceiling and use cool water — typically 16–18 °C — instead of electricity-hungry compressors blowing chilled air.",
-        "There are no fans, no vents, no outdoor units pumping hot exhaust onto the street.",
-        "The system uses up to 35 % less energy than a comparable air conditioner, and pairs naturally with solar panels for a near zero-energy home.",
-        "Because it is invisible, it qualifies for the kind of low-impact cooling that future UK and EU regulations are likely to favour.",
-      ],
-    },
-  },
-  {
-    tag: "INSTALLATION",
-    title: "100 m² home, 10 days on site — what really happens",
-    excerpt:
-      "A complete eco water radiant panel installation for an average house — ceiling grid, manifold, pressure test, plastering and painting — fits inside a two-week site window. Here is the day-by-day breakdown.",
-  },
-  {
-    tag: "PRICING",
-    title: "Benchmarked against the UK electric panel market",
-    excerpt:
-      "Why we set our price using the UK electric radiant panel market as a reference, and how a water-based ceiling system can still come in lower because it consumes far less power.",
-  },
-];
-
 function BlogPage() {
   const { t } = useTranslation();
+  const getPostsFn = useServerFn(getPosts);
+  const [posts, setPosts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [active, setActive] = useState<any>(null);
+
+  useEffect(() => {
+    getPostsFn({}).then((data) => {
+      setPosts(data as any[]);
+      setLoading(false);
+    }).catch(() => setLoading(false));
+  }, []);
+
+  if (active) return <ArticleView post={active} onBack={() => setActive(null)} />;
+
+  const featured = posts.find(p => p.featured) ?? posts[0];
+  const rest = posts.filter(p => p.id !== featured?.id);
+
   return (
     <div className="pt-24">
       <section className="px-6 py-16 lg:px-10">
@@ -68,69 +52,201 @@ function BlogPage() {
         </div>
       </section>
 
-      {/* Featured story */}
-      <section className="px-6 pb-16 lg:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          <article className="overflow-hidden rounded-3xl border border-border bg-surface/40">
-            <div className="grid lg:grid-cols-[1.1fr_1fr]">
-              {/* Visual */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#C7A76C]/20 via-surface to-[#6BD3E6]/20 lg:aspect-auto">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative">
-                    <Flame className="absolute -left-12 -top-8 h-24 w-24 text-[#E6B470] opacity-80" />
-                    <Droplets className="absolute -right-12 -bottom-8 h-24 w-24 text-[#6BD3E6] opacity-80" />
-                    <div className="font-display text-7xl md:text-8xl heading-gradient text-center leading-none">
-                      40°C<br /><span className="text-3xl text-foreground/50">UK · 2026</span>
+      {loading ? (
+        <div className="flex items-center justify-center py-24 text-foreground/40">
+          <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading articles…
+        </div>
+      ) : (
+        <>
+          {/* Featured */}
+          {featured && (
+            <section className="px-6 pb-16 lg:px-10">
+              <div className="mx-auto max-w-[1400px]">
+                <article
+                  className="overflow-hidden rounded-3xl border border-border bg-surface/40 cursor-pointer group transition-all hover:border-accent/50"
+                  onClick={() => setActive(featured)}
+                >
+                  <div className="grid lg:grid-cols-[1.1fr_1fr]">
+                    <PostMedia post={featured} className="aspect-[4/3] lg:aspect-auto" />
+                    <div className="p-8 lg:p-12">
+                      <div className="text-[10px] uppercase tracking-[0.3em] text-accent/70 font-mono">{featured.category}</div>
+                      <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl group-hover:text-accent transition-colors">{featured.title}</h2>
+                      <p className="mt-4 text-base leading-relaxed text-foreground/70">{featured.excerpt}</p>
+                      <div className="mt-6 flex items-center gap-3">
+                        <span className="text-xs text-foreground/40">{featured.author} · {featured.publishedAt}</span>
+                        <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-accent">
+                          Read article <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                </article>
               </div>
+            </section>
+          )}
 
-              {/* Body */}
-              <div className="p-8 lg:p-12">
-                <div className="text-[10px] uppercase tracking-[0.3em] text-accent/70 font-mono">{POSTS[0].tag}</div>
-                <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">
-                  {POSTS[0].title}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-foreground/70">{POSTS[0].excerpt}</p>
-
-                <div className="mt-6 space-y-4 text-sm leading-relaxed text-foreground/65">
-                  {POSTS[0].body!.map((p, i) => <p key={i}>{p}</p>)}
-                </div>
-
-                <div className="mt-8 rounded-2xl border border-accent/40 bg-accent/5 p-6">
-                  <div className="font-display text-xl text-accent">{POSTS[0].answer!.title}</div>
-                  <ul className="mt-3 space-y-2 text-sm text-foreground/75">
-                    {POSTS[0].answer!.points.map((p, i) => (
-                      <li key={i} className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{p}</li>
-                    ))}
-                  </ul>
-                  <Link to="/configurator" className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-accent-foreground transition-all hover:shadow-[0_10px_30px_-10px_rgba(199,167,108,0.8)]">
-                    See it on your building <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+          {/* Other posts */}
+          {rest.length > 0 && (
+            <section className="px-6 pb-24 lg:px-10">
+              <div className="mx-auto max-w-[1400px]">
+                <div className="mb-8 text-[10px] uppercase tracking-[0.35em] text-accent/70 font-mono">MORE STORIES</div>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {rest.map(p => (
+                    <div key={p.id}
+                      className="group overflow-hidden rounded-2xl border border-border bg-surface/40 transition-all hover:border-accent/50 hover:bg-surface cursor-pointer"
+                      onClick={() => setActive(p)}>
+                      {(p.imageUrl || p.videoUrl) && <PostMedia post={p} className="aspect-video" />}
+                      <div className="p-6">
+                        <div className="text-[10px] uppercase tracking-[0.3em] text-accent/70 font-mono">{p.category}</div>
+                        <div className="mt-3 font-display text-xl leading-tight group-hover:text-accent transition-colors">{p.title}</div>
+                        <p className="mt-3 text-sm leading-relaxed text-foreground/60 line-clamp-3">{p.excerpt}</p>
+                        <div className="mt-4 text-xs text-foreground/40">{p.author} · {p.publishedAt}</div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
-          </article>
+            </section>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function PostMedia({ post, className = "" }: { post: any; className?: string }) {
+  if (post.videoUrl) {
+    const isYoutube = /youtube\.com|youtu\.be/.test(post.videoUrl);
+    if (isYoutube) {
+      const id = post.videoUrl.match(/(?:v=|youtu\.be\/)([^&?]+)/)?.[1];
+      return (
+        <div className={`overflow-hidden bg-black ${className}`}>
+          <iframe src={`https://www.youtube.com/embed/${id}`} className="w-full h-full" allow="autoplay; encrypted-media" allowFullScreen title={post.title} />
         </div>
-      </section>
+      );
+    }
+    return (
+      <video src={post.videoUrl} className={`w-full object-cover ${className}`} controls muted loop playsInline preload="metadata" />
+    );
+  }
+  if (post.imageUrl) {
+    return <img src={post.imageUrl} alt={post.title} className={`w-full object-cover ${className}`} />;
+  }
+  return (
+    <div className={`bg-gradient-to-br from-primary/20 via-surface to-accent/10 flex items-center justify-center ${className}`}>
+      <ImageIcon className="h-10 w-10 text-foreground/20" />
+    </div>
+  );
+}
 
-      {/* Other posts */}
-      <section className="px-6 pb-24 lg:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="mb-8 text-[10px] uppercase tracking-[0.35em] text-accent/70 font-mono">MORE STORIES</div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {POSTS.slice(1).map((p) => (
-              <div key={p.title} className="rounded-2xl border border-border bg-surface/40 p-8 transition-all hover:border-accent/50 hover:bg-surface">
-                <div className="text-[10px] uppercase tracking-[0.3em] text-accent/70 font-mono">{p.tag}</div>
-                <div className="mt-3 font-display text-2xl leading-tight">{p.title}</div>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/60">{p.excerpt}</p>
+function ArticleView({ post, onBack }: { post: any; onBack: () => void }) {
+  const getCommentsFn = useServerFn(getApprovedComments);
+  const submitFn = useServerFn(submitComment);
+  const [comments, setComments] = useState<any[]>([]);
+  const [form, setForm] = useState({ name: "", email: "", text: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    getCommentsFn({ data: { postId: post.id } }).then(c => setComments(c as any[]));
+  }, [post.id]);
+
+  async function handleComment(e: React.SyntheticEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    try { await submitFn({ data: { postId: post.id, ...form } }); setSubmitted(true); }
+    catch { setSubmitted(true); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <div className="pt-24">
+      <div className="px-6 py-8 lg:px-10">
+        <button onClick={onBack} className="inline-flex items-center gap-2 text-sm text-foreground/50 hover:text-accent transition-colors mb-8">
+          <ChevronLeft className="h-4 w-4" /> Back to Blog
+        </button>
+        <div className="mx-auto max-w-3xl">
+          <div className="text-[10px] uppercase tracking-[0.3em] text-accent/70 font-mono mb-3">{post.category}</div>
+          <h1 className="font-display text-4xl leading-tight md:text-5xl heading-gradient mb-4">{post.title}</h1>
+          <div className="flex items-center gap-4 mb-8">
+            <span className="text-sm text-foreground/40">{post.author} · {post.publishedAt}</span>
+            <button onClick={() => document.getElementById("comments")?.scrollIntoView({ behavior: "smooth" })}
+              className="ml-auto inline-flex items-center gap-1.5 text-xs text-foreground/40 hover:text-accent transition-colors">
+              <MessageCircle className="h-3.5 w-3.5" /> {comments.length} comment{comments.length !== 1 ? "s" : ""}
+            </button>
+          </div>
+
+          {(post.imageUrl || post.videoUrl) && (
+            <div className="mb-8 overflow-hidden rounded-2xl border border-border">
+              <PostMedia post={post} className="w-full max-h-[480px]" />
+            </div>
+          )}
+
+          <div className="prose prose-invert prose-sm max-w-none text-foreground/75 leading-relaxed space-y-4">
+            {post.body?.split("\n\n").map((para: string, i: number) => {
+              if (para.startsWith("## ")) return <h2 key={i} className="font-display text-2xl text-foreground mt-8 mb-3">{para.slice(3)}</h2>;
+              if (para.startsWith("### ")) return <h3 key={i} className="font-display text-xl text-foreground mt-6 mb-2">{para.slice(4)}</h3>;
+              if (para.startsWith("> ")) return <blockquote key={i} className="border-l-2 border-accent pl-4 italic text-foreground/60">{para.slice(2)}</blockquote>;
+              if (para.includes("|")) return <div key={i} className="overflow-x-auto text-xs">{para}</div>;
+              return <p key={i}>{para.replace(/\*\*([^*]+)\*\*/g, "$1")}</p>;
+            })}
+          </div>
+
+          {/* Comments */}
+          <div id="comments" className="mt-16 pt-10 border-t border-border">
+            <div className="flex items-center gap-2 mb-6">
+              <MessageCircle className="h-4 w-4 text-accent" />
+              <span className="font-display text-xl">Comments ({comments.length})</span>
+            </div>
+            {comments.map(c => (
+              <div key={c.id} className="mb-4 rounded-xl border border-border bg-surface/40 p-5">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="h-7 w-7 rounded-full bg-accent/20 flex items-center justify-center text-xs font-semibold text-accent">{c.name[0]?.toUpperCase()}</div>
+                  <span className="text-sm font-medium">{c.name}</span>
+                  <span className="text-xs text-foreground/40 ml-auto">{new Date(c.createdAt).toLocaleDateString()}</span>
+                </div>
+                <p className="text-sm text-foreground/70">{c.text}</p>
               </div>
             ))}
+            {submitted ? (
+              <div className="rounded-xl border border-accent/30 bg-accent/5 p-5 text-sm text-accent">Thank you — your comment is pending review.</div>
+            ) : (
+              <form onSubmit={handleComment} className="mt-4 space-y-3 rounded-2xl border border-border bg-surface/40 p-6">
+                <div className="text-sm font-medium mb-4">Leave a comment</div>
+                <div className="grid grid-cols-2 gap-3">
+                  <CommentField label="Name" value={form.name} onChange={v => setForm(p => ({ ...p, name: v }))} required />
+                  <CommentField label="Email" type="email" value={form.email} onChange={v => setForm(p => ({ ...p, email: v }))} required />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-[10px] uppercase tracking-[0.25em] text-foreground/50">Message</label>
+                  <textarea rows={3} value={form.text} onChange={e => setForm(p => ({ ...p, text: e.target.value }))} required
+                    className="w-full resize-none rounded-lg border border-border bg-surface/60 px-3 py-2.5 text-sm outline-none focus:border-accent" />
+                </div>
+                <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-xs uppercase tracking-[0.18em] text-background font-medium disabled:opacity-50">
+                  {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />} Submit
+                </button>
+              </form>
+            )}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-sm font-medium text-primary-foreground transition-all hover:shadow-[0_10px_40px_-10px_rgba(199,167,108,0.6)]">
+              Request a quote for your building <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
-      </section>
+      </div>
+      <div className="h-20" />
+    </div>
+  );
+}
+
+function CommentField({ label, value, onChange, type = "text", required }: { label: string; value: string; onChange: (v: string) => void; type?: string; required?: boolean }) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-[10px] uppercase tracking-[0.25em] text-foreground/50">{label}</label>
+      <input type={type} value={value} onChange={e => onChange(e.target.value)} required={required}
+        className="w-full rounded-lg border border-border bg-surface/60 px-3 py-2.5 text-sm outline-none focus:border-accent" />
     </div>
   );
 }

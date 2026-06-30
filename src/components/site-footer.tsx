@@ -1,7 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Facebook, Instagram, Linkedin, Youtube, MapPin, Phone, Mail } from "lucide-react";
-import logo from "@/assets/panelradient-logo.asset.json";
+import { MapPin, Phone, Mail } from "lucide-react";
+
+const SOCIAL = [
+  { label: "Facebook", href: "#", svg: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /> },
+  { label: "Instagram", href: "#", svg: <><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></> },
+  { label: "LinkedIn", href: "#", svg: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></> },
+  { label: "YouTube", href: "#", svg: <><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></> },
+];
 
 export function SiteFooter() {
   const { t } = useTranslation();
@@ -11,7 +17,7 @@ export function SiteFooter() {
         <div>
           <Link to="/" className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/95 p-1 ring-1 ring-accent/30">
-              <img src={logo.url} alt="Panel Radiant" className="h-full w-full object-contain" />
+              <img src="/logo.png" alt="PanelRadient" className="h-full w-full object-contain" />
             </div>
             <div>
               <div className="font-display text-base tracking-wide">PANEL RADIANT</div>
@@ -32,7 +38,6 @@ export function SiteFooter() {
             {[
               ["/how-it-works", "howItWorks"],
               ["/technology", "technology"],
-              ["/applications", "applications"],
               ["/projects", "projects"],
               ["/blog", "blog"],
               ["/configurator", "configurator"],
@@ -59,9 +64,9 @@ export function SiteFooter() {
         <div>
           <h4 className="mb-4 text-[10px] uppercase tracking-[0.3em] text-accent/70">{t("footer.follow")}</h4>
           <div className="flex gap-3">
-            {[Facebook, Instagram, Linkedin, Youtube].map((Icon, i) => (
-              <a key={i} href="#" className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/60 transition-all hover:border-accent hover:text-accent">
-                <Icon className="h-3.5 w-3.5" />
+            {SOCIAL.map((s) => (
+              <a key={s.label} href={s.href} aria-label={s.label} className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/60 transition-all hover:border-accent hover:text-accent">
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{s.svg}</svg>
               </a>
             ))}
           </div>

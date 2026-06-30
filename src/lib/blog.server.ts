@@ -11,6 +11,8 @@ const PostSchema = z.object({
   category: z.string(),
   publishedAt: z.string(),
   featured: z.boolean().default(false),
+  imageUrl: z.string().optional(),
+  videoUrl: z.string().optional(),
 });
 
 function toPlain(doc: any) {

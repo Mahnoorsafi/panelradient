@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CinematicHero, BenefitsStrip } from "@/components/cinematic-hero";
 import { Configurator } from "@/components/configurator";
-import { RoomScene } from "@/components/room-scene";
 import { useTranslation } from "react-i18next";
 import { AlertTriangle } from "lucide-react";
 
@@ -39,22 +38,6 @@ function IndexPage() {
           </Link>
         </div>
       </div>
-
-      {/* Room comfort visualizer */}
-      <section className="px-6 py-16 lg:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="mb-10 max-w-2xl">
-            <div className="text-[10px] uppercase tracking-[0.35em] text-accent/70 font-mono mb-3">FEEL THE DIFFERENCE</div>
-            <h2 className="font-display text-4xl leading-tight md:text-5xl heading-gradient">
-              Invisible comfort, visible results
-            </h2>
-            <p className="mt-4 text-base text-foreground/60">
-              Switch between heating and cooling to see how the same ceiling panels create perfect indoor comfort year-round — no outdoor units, no noise.
-            </p>
-          </div>
-          <RoomScene />
-        </div>
-      </section>
 
       <section id="config" className="px-6 py-24 lg:px-10">
         <div className="mx-auto max-w-[1400px]">

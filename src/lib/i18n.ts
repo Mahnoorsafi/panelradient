@@ -1,6 +1,5 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 
 import en from "@/locales/en.json";
 import ro from "@/locales/ro.json";
@@ -20,9 +19,19 @@ export const SUPPORTED_LANGS = [
 
 export type LangCode = (typeof SUPPORTED_LANGS)[number]["code"];
 
+const LANG_KEY = "panelradiant.lang";
+const SUPPORTED = SUPPORTED_LANGS.map((l) => l.code);
+
+function getSavedLang(): string {
+  try {
+    const saved = typeof window !== "undefined" ? window.localStorage.getItem(LANG_KEY) : null;
+    if (saved && SUPPORTED.includes(saved as any)) return saved;
+  } catch { /* private browsing */ }
+  return "en";
+}
+
 if (!i18n.isInitialized) {
   i18n
-    .use(LanguageDetector)
     .use(initReactI18next)
     .init({
       resources: {
@@ -33,15 +42,18 @@ if (!i18n.isInitialized) {
         it: { translation: it },
         es: { translation: es },
       },
+      lng: getSavedLang(),
       fallbackLng: "en",
-      supportedLngs: SUPPORTED_LANGS.map((l) => l.code),
+      supportedLngs: SUPPORTED,
       interpolation: { escapeValue: false },
-      detection: {
-        order: ["localStorage", "navigator"],
-        caches: ["localStorage"],
-        lookupLocalStorage: "panelradiant.lang",
-      },
+      initImmediate: false,
+      react: { useSuspense: false },
     });
+
+  // Persist every language change to localStorage
+  i18n.on("languageChanged", (lng) => {
+    try { if (typeof window !== "undefined") window.localStorage.setItem(LANG_KEY, lng); } catch { /* ignore */ }
+  });
 }
 
 export default i18n;

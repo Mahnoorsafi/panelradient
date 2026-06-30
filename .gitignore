@@ -16,9 +16,19 @@ dist-ssr
 .nitro
 *.local
 
+# Environment variables — never commit secrets
+.env
+.env.*
+!.env.example
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+
+# Personal / binary files
+*.mp4
+*.docx
+WhatsApp*.html
 
 # Editor directories and files
 .vscode/*

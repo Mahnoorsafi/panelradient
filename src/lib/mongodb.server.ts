@@ -79,15 +79,27 @@ export async function seedIfEmpty(): Promise<void> {
     ]);
   }
 
+  const SEEDED_PROJECTS = [
+    { title: "Modern Villa", location: "Cluj-Napoca, RO", area: "290 m²", panels: 96, savings: "37%", description: "Complete radiant ceiling installation across 3 floors. 10-day install.", imageUrl: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop&q=80" },
+    { title: "Business Center", location: "Bucharest, RO", area: "4,200 m²", panels: 1320, savings: "32%", description: "Open-plan offices with zoned radiant panels and smart thermostat integration.", imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80" },
+    { title: "Hotel Complex", location: "Brașov, RO", area: "8,600 m²", panels: 2740, savings: "35%", description: "Luxury hotel: 120 rooms, lobby, spa — all climate-controlled with radiant ceilings.", imageUrl: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&auto=format&fit=crop&q=80" },
+    { title: "Private Hospital", location: "Timișoara, RO", area: "6,100 m²", panels: 1980, savings: "29%", description: "Medical-grade installation meeting hygiene and EMI standards. Zero forced-air circulation.", imageUrl: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop&q=80" },
+    { title: "Cliffside Residence", location: "Sinaia, RO", area: "420 m²", panels: 140, savings: "41%", description: "Mountain home with long winter season — radiant panels deliver the highest savings here.", imageUrl: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=800&auto=format&fit=crop&q=80" },
+    { title: "Coworking Loft", location: "Oradea, RO", area: "1,100 m²", panels: 360, savings: "34%", description: "Converted industrial space. Panels hidden behind new drywall ceiling, zero equipment visible.", imageUrl: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&auto=format&fit=crop&q=80" },
+  ];
+
   const projectCount = await database.collection("projects").countDocuments();
   if (projectCount === 0) {
-    await database.collection("projects").insertMany([
-      { title: "Modern Villa", location: "Cluj-Napoca, RO", area: "290 m²", panels: 96, savings: "37%", description: "Complete radiant ceiling installation across 3 floors. 10-day install.", createdAt: new Date() },
-      { title: "Business Center", location: "Bucharest, RO", area: "4,200 m²", panels: 1320, savings: "32%", description: "Open-plan offices with zoned radiant panels and smart thermostat integration.", createdAt: new Date() },
-      { title: "Hotel Complex", location: "Brașov, RO", area: "8,600 m²", panels: 2740, savings: "35%", description: "Luxury hotel: 120 rooms, lobby, spa.", createdAt: new Date() },
-      { title: "Private Hospital", location: "Timișoara, RO", area: "6,100 m²", panels: 1980, savings: "29%", description: "Medical-grade installation meeting hygiene and EMI standards.", createdAt: new Date() },
-      { title: "Cliffside Residence", location: "Sinaia, RO", area: "420 m²", panels: 140, savings: "41%", description: "Mountain home. Winter heating season is long — savings particularly high.", createdAt: new Date() },
-      { title: "Coworking Loft", location: "Oradea, RO", area: "1,100 m²", panels: 360, savings: "34%", description: "Converted industrial space. Panels hidden behind new drywall ceiling.", createdAt: new Date() },
-    ]);
+    await database.collection("projects").insertMany(
+      SEEDED_PROJECTS.map(p => ({ ...p, createdAt: new Date() }))
+    );
+  } else {
+    // Back-fill imageUrl on any seeded project that doesn't have one yet
+    for (const p of SEEDED_PROJECTS) {
+      await database.collection("projects").updateOne(
+        { title: p.title, imageUrl: { $exists: false } },
+        { $set: { imageUrl: p.imageUrl } }
+      );
+    }
   }
 }

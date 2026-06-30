@@ -132,3 +132,99 @@ export const adminUpdateContactStatus = createServerFn({ method: "POST" })
     await db.collection("contacts").updateOne({ _id: new ObjectId(data.id) }, { $set: { status: data.status } });
     return { ok: true };
   });
+
+export const adminSendEmail = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({
+    password: z.string(),
+    contactId: z.string(),
+    to: z.string(),
+    toName: z.string(),
+    subject: z.string(),
+    message: z.string(),
+  }).parse(d))
+  .handler(async ({ data }) => {
+    if (data.password !== process.env.ADMIN_PASSWORD) throw new Error("Unauthorized");
+
+    const smtpUser = process.env.SMTP_USER;
+    // Gmail app passwords are shown with spaces — strip them before use
+    const smtpPass = (process.env.SMTP_PASS || "").replace(/\s+/g, "");
+    const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
+    const smtpPort = Number(process.env.SMTP_PORT || 587);
+    const smtpFrom = process.env.SMTP_FROM || smtpUser;
+
+    if (!smtpUser || !smtpPass) {
+      return { ok: false, error: "SMTP_USER or SMTP_PASS not set in .env — add your Gmail app password" };
+    }
+
+    // Build HTML body — each newline becomes a paragraph
+    const htmlBody = data.message
+      .split("\n")
+      .map(line => line.trim() === ""
+        ? `<tr><td style="height:12px;"></td></tr>`
+        : `<tr><td style="font-size:15px;line-height:1.7;color:#c8c0b0;padding:0 0 4px;">${line}</td></tr>`)
+      .join("");
+
+    const html = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/></head>
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:Inter,'Helvetica Neue',Arial,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 16px;">
+  <tr><td align="center">
+    <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#111710;border-radius:16px;overflow:hidden;">
+      <tr><td style="background:#0d130b;padding:28px 40px;border-bottom:1px solid #2a3028;">
+        <p style="margin:0;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#c7a76c;font-weight:600;">Panel Radiant</p>
+        <p style="margin:3px 0 0;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#5a6b5a;">Invisible Climate</p>
+      </td></tr>
+      <tr><td style="padding:36px 40px;">
+        <p style="margin:0 0 24px;font-size:13px;color:#9a8a6a;letter-spacing:0.12em;text-transform:uppercase;">Dear ${data.toName},</p>
+        <table width="100%" cellpadding="0" cellspacing="0">${htmlBody}</table>
+      </td></tr>
+      <tr><td style="background:#0d130b;padding:24px 40px;border-top:1px solid #2a3028;">
+        <p style="margin:0 0 3px;font-size:13px;font-weight:600;color:#c7a76c;">PanelRadient Team</p>
+        <p style="margin:0;font-size:11px;color:#5a6b5a;line-height:1.9;">
+          office@panouriradiantpa.ro &nbsp;·&nbsp; +40 744 956 730<br/>
+          Str. Principatele Unite, Nr. 18, Oradea, Bihor, România
+        </p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body></html>`;
+
+    const { default: nodemailer } = await import("nodemailer");
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      auth: { user: smtpUser, pass: smtpPass },
+    });
+
+    try {
+      await transporter.sendMail({
+        from: `PanelRadient <${smtpFrom}>`,
+        to: `${data.toName} <${data.to}>`,
+        subject: data.subject,
+        text: data.message,
+        html,
+      });
+    } catch (err: any) {
+      return { ok: false, error: err?.message ?? "SMTP error" };
+    }
+
+    // Save reply to MongoDB and mark quote as quoted
+    const db = await getDb();
+    await db.collection("contacts").updateOne(
+      { _id: new ObjectId(data.contactId) },
+      {
+        $set: { status: "quoted" },
+        $push: {
+          replies: {
+            subject: data.subject,
+            message: data.message,
+            sentAt: new Date().toISOString(),
+          } as any,
+        },
+      }
+    );
+
+    return { ok: true };
+  });

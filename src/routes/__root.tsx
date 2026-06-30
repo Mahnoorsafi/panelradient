@@ -7,11 +7,12 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { I18nextProvider, useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import "../lib/i18n";
+import i18n from "../lib/i18n";
 import { SiteNav } from "../components/site-nav";
 import { SiteFooter } from "../components/site-footer";
 
@@ -120,14 +121,30 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { i18n } = useTranslation();
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const trigger = () => {
+      const el = mainRef.current;
+      if (!el) return;
+      el.classList.remove("lang-transitioning");
+      void el.offsetWidth; // force reflow to restart animation
+      el.classList.add("lang-transitioning");
+    };
+    i18n.on("languageChanged", trigger);
+    return () => { i18n.off("languageChanged", trigger); };
+  }, [i18n]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <SiteNav />
-      <main className="grain">
-        <Outlet />
-      </main>
-      <SiteFooter />
-    </QueryClientProvider>
+    <I18nextProvider i18n={i18n}>
+      <QueryClientProvider client={queryClient}>
+        <SiteNav />
+        <main ref={mainRef} className="grain">
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </QueryClientProvider>
+    </I18nextProvider>
   );
 }
