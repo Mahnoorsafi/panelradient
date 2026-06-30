@@ -128,7 +128,7 @@ export function CinematicJourney({ progress, season }: JourneyProps) {
       <FogTuner progress={progress} />
 
       {/* Building — main subject */}
-      <Building xray={xray} />
+      <Building xray={xray} season={season} />
 
       {/* Heat/cool particles emerge in winter/summer scenes */}
       {showParticles && (

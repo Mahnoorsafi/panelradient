@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "./language-switcher";
 import { MorphText } from "./morph-text";
 import { useEffect, useState } from "react";
+import logo from "@/assets/panelradient-logo.asset.json";
 
 export function SiteNav() {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ export function SiteNav() {
     { to: "/technology", key: "technology" },
     { to: "/applications", key: "applications" },
     { to: "/projects", key: "projects" },
+    { to: "/blog", key: "blog" },
     { to: "/configurator", key: "configurator" },
     { to: "/contact", key: "contact" },
   ];
@@ -30,20 +32,18 @@ export function SiteNav() {
         scrolled ? "bg-background/70 backdrop-blur-xl border-b border-border" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 lg:px-10">
-        <Link to="/" className="group flex items-center gap-2.5">
-          <div className="relative h-8 w-8">
-            <div className="absolute inset-0 rounded-md border border-accent/60" />
-            <div className="absolute inset-[3px] rounded-sm bg-gradient-to-br from-primary to-accent/80" />
-            <div className="absolute inset-0 rounded-md ring-1 ring-accent/30 pulse-glow" />
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3 lg:px-10">
+        <Link to="/" className="group flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 p-1 ring-1 ring-accent/30 shadow-[0_4px_24px_-8px_rgba(199,167,108,0.5)]">
+            <img src={logo.url} alt="Panel Radiant" className="h-full w-full object-contain" />
           </div>
           <div className="leading-none">
             <div className="font-display text-base tracking-wide text-foreground">PANEL RADIANT</div>
-            <div className="text-[9px] uppercase tracking-[0.3em] text-accent/70">aipa redu/22</div>
+            <div className="text-[9px] uppercase tracking-[0.3em] text-accent/70">invisible climate</div>
           </div>
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {items.map((it) => (
             <li key={it.to}>
               <Link
