@@ -15,6 +15,8 @@ const InputSchema = z.object({
     peakLoadKw: z.number(),
     yearlySavingsEur: z.number(),
     costEur: z.number(),
+    yearlySavingsGbp: z.number(),
+    costGbp: z.number(),
     roiYears: z.number(),
     co2Tons: z.number(),
   }),
@@ -35,25 +37,34 @@ Inputs:
 - Insulation: ${data.insulation}
 - Climate: ${data.climate}
 - Mode: ${data.mode}
-- Computed: ${data.computed.panels} panels, ${data.computed.peakLoadKw.toFixed(1)} kW peak load, €${data.computed.costEur.toLocaleString()} install, €${data.computed.yearlySavingsEur.toLocaleString()}/year savings, ${data.computed.roiYears.toFixed(1)} year payback, ${data.computed.co2Tons.toFixed(1)} t CO₂/yr reduction.
+- Computed: ${data.computed.panels} panels, ${data.computed.peakLoadKw.toFixed(1)} kW peak load, £${data.computed.costGbp.toLocaleString()} indicative install, £${data.computed.yearlySavingsGbp.toLocaleString()}/year savings, ${data.computed.roiYears.toFixed(1)} year payback, ${data.computed.co2Tons.toFixed(1)} t CO₂/yr reduction.
 
-Tone: premium, calm, precise. Maximum 140 words.`;
+System recommendation requirements:
+- Explain that radiant panels can provide heating and cooling with warm or cool water, without draughts or visible indoor equipment.
+- Include ventilation with heat recovery and dehumidification when the mode is cooling or both, as required for reliable summer control.
+- Include the TUDOR AVD6200 Plus/EVE6000 automation when appropriate, with remote control, radiant-ceiling-oriented management, temperature/humidity sensing and dew-point monitoring.
+- Mention that the complete integrated machine can manage up to six system types.
+- Product reference: modular fire-resistant plasterboard radiant panels with integrated multilayer pipe, manifold and independent electrothermal actuators; HO030 ventilation/dehumidification with air renewal and heat recovery; motorised humidity dampers; temperature/humidity and flow sensors.
+- The source offer describes a separate 110.13 m² reference home (71.58 m² radiant panel area, 7.58 kW stated heating output pending supplier confirmation, 5.01 kW cooling output). Use these figures only as a clearly labelled reference, never as this user's calculated sizing.
+- Do not present the supplied PDF's reference project prices as a quote for this project.
+
+Tone: premium, calm, precise. Maximum 180 words.`;
 }
 
 function builtInFallback(data: z.infer<typeof InputSchema>): string {
   const lang = data.language;
   const mode = data.mode === "both" ? "heating and cooling" : data.mode === "heat" ? "heating" : "cooling";
   const panelStr = `${data.computed.panels} panels`;
-  const savStr = `€${data.computed.yearlySavingsEur.toLocaleString()}/year`;
+  const savStr = `£${data.computed.yearlySavingsGbp.toLocaleString()}/year`;
   const roiStr = `${data.computed.roiYears.toFixed(1)} years`;
 
   const texts: Record<string, string> = {
-    en: `Your ${data.area} m² ${data.buildingType} is well-suited to a water radiant panel system for ${mode}. With ${data.insulation} insulation in a ${data.climate} climate, ${panelStr} embedded in the ceiling will deliver even, draught-free comfort across all ${data.rooms} rooms. Expected energy savings reach ${savStr} with a payback of ${roiStr}. We recommend scheduling a site visit so our engineers can verify ceiling profiles and manifold placement before issuing your final technical drawing.`,
-    ro: `${data.buildingType.charAt(0).toUpperCase() + data.buildingType.slice(1)}ul dvs. de ${data.area} m² este ideal pentru un sistem radiant cu apă pentru ${mode}. Cu izolație ${data.insulation} și climat ${data.climate}, ${panelStr} instalate în tavan vor asigura confort uniform în toate cele ${data.rooms} camere. Economiile estimate sunt de ${savStr} cu o perioadă de recuperare de ${roiStr}. Recomandăm o vizită tehnică pentru a verifica profilul tavanului înainte de planul final.`,
-    de: `Ihr ${data.area} m² großes ${data.buildingType} eignet sich hervorragend für ein Strahlungspaneel-System zur ${mode}. Mit ${data.insulation} Dämmung und ${data.climate}em Klima sorgen ${panelStr} für gleichmäßigen Komfort in allen ${data.rooms} Räumen. Jährliche Einsparungen: ${savStr}, Amortisationszeit: ${roiStr}. Wir empfehlen eine Vor-Ort-Besichtigung zur Prüfung der Deckenprofile.`,
-    fr: `Votre ${data.buildingType} de ${data.area} m² est idéal pour un système de panneaux rayonnants à eau pour ${mode}. Avec une isolation ${data.insulation} en climat ${data.climate}, ${panelStr} encastrés au plafond offriront un confort homogène dans toutes les ${data.rooms} pièces. Économies estimées : ${savStr}, retour sur investissement : ${roiStr}. Nous recommandons une visite technique pour valider les profils de plafond.`,
-    it: `Il vostro ${data.buildingType} di ${data.area} m² è ideale per un sistema a pannelli radianti ad acqua per ${mode}. Con isolamento ${data.insulation} in clima ${data.climate}, ${panelStr} a soffitto garantiranno comfort uniforme in tutti i ${data.rooms} ambienti. Risparmio stimato: ${savStr}, ritorno: ${roiStr}. Consigliamo una visita tecnica per verificare i profili del soffitto.`,
-    es: `Su ${data.buildingType} de ${data.area} m² es ideal para un sistema de paneles radiantes de agua para ${mode}. Con aislamiento ${data.insulation} en clima ${data.climate}, ${panelStr} en el techo proporcionarán confort uniforme en las ${data.rooms} habitaciones. Ahorro estimado: ${savStr}, retorno: ${roiStr}. Recomendamos una visita técnica para verificar los perfiles del techo.`,
+    en: `Your ${data.area} m² ${data.buildingType} is well-suited to an integrated radiant ceiling system for ${mode}. With ${data.insulation} insulation in a ${data.climate} climate, ${panelStr} embedded in the ceiling will deliver even, draught-free comfort across all ${data.rooms} rooms. Integrated ventilation with heat recovery can supply fresh warm or cool air, while dehumidification supports summer cooling. TUDOR AVD6200 Plus with EVE6000 automation adds remote control, temperature/humidity sensing and dew-point monitoring, and can manage up to six system types. Indicative savings are ${savStr} with a ${roiStr} payback. We recommend a site visit to confirm sizing and controls.`,
+    ro: `Clădirea dvs. de ${data.area} m² este potrivită pentru un sistem integrat de plafon radiant pentru ${mode}. În climat ${data.climate}, cele ${panelStr} dimensionate pentru izolația ${data.insulation} asigură confort uniform. Ventilația cu recuperare de căldură poate furniza aer proaspăt cald sau rece, iar dezumidificarea susține răcirea de vară. Automatizarea TUDOR AVD6200 Plus oferă control la distanță, senzori de temperatură/umiditate, monitorizarea punctului de rouă și gestionarea a până la șase tipuri de sisteme. Economii orientative: ${savStr}; amortizare: ${roiStr}. Recomandăm o vizită tehnică pentru confirmarea dimensionării.`,
+    de: `Ihr ${data.area} m² großes ${data.buildingType} eignet sich für ein integriertes Strahlungsdeckensystem zum ${mode}. Bei ${data.insulation} Dämmung und ${data.climate}em Klima sorgen ${panelStr} für gleichmäßigen Komfort. Die Lüftung mit Wärmerückgewinnung kann frische warme oder kühle Luft zuführen; Entfeuchtung unterstützt die Kühlung im Sommer. Die TUDOR AVD6200 Plus-Automation bietet Fernsteuerung, Temperatur-/Feuchtesensoren, Taupunktüberwachung und die Verwaltung von bis zu sechs Systemtypen. Richtwert für Einsparungen: ${savStr}; Amortisation: ${roiStr}. Wir empfehlen einen Vor-Ort-Termin zur Auslegung.`,
+    fr: `Votre ${data.buildingType} de ${data.area} m² convient à un système intégré de plafond rayonnant pour le ${mode}. Avec une isolation ${data.insulation} en climat ${data.climate}, ${panelStr} assurent un confort homogène. La ventilation avec récupération de chaleur peut fournir de l’air frais chaud ou froid ; la déshumidification accompagne le rafraîchissement estival. L’automatisation TUDOR AVD6200 Plus offre le contrôle à distance, des capteurs de température/humidité, le suivi du point de rosée et la gestion de six types de systèmes au maximum. Économies indicatives : ${savStr} ; retour : ${roiStr}. Une visite technique permettra de confirmer le dimensionnement.`,
+    it: `Il vostro ${data.buildingType} di ${data.area} m² è adatto a un sistema integrato a soffitto radiante per ${mode}. Con isolamento ${data.insulation} e clima ${data.climate}, ${panelStr} garantiscono comfort uniforme. La ventilazione con recupero di calore può fornire aria fresca calda o fredda; la deumidificazione supporta il raffrescamento estivo. L’automazione TUDOR AVD6200 Plus offre controllo remoto, sensori di temperatura/umidità, monitoraggio del punto di rugiada e gestione fino a sei tipi di sistemi. Risparmio indicativo: ${savStr}; ammortamento: ${roiStr}. Consigliamo un sopralluogo per confermare il dimensionamento.`,
+    es: `Su ${data.buildingType} de ${data.area} m² es adecuado para un sistema integrado de techo radiante para ${mode}. Con aislamiento ${data.insulation} en clima ${data.climate}, ${panelStr} ofrecen confort uniforme. La ventilación con recuperación de calor puede suministrar aire fresco caliente o frío; la deshumidificación ayuda con la refrigeración en verano. La automatización TUDOR AVD6200 Plus ofrece control remoto, sensores de temperatura/humedad, monitorización del punto de rocío y gestión de hasta seis tipos de sistemas. Ahorro orientativo: ${savStr}; amortización: ${roiStr}. Recomendamos una visita técnica para confirmar el dimensionamiento.`,
   };
   return texts[lang] ?? texts.en;
 }

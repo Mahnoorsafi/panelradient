@@ -18,6 +18,7 @@ export const Route = createFileRoute("/projects")({
       { property: "og:title", content: "Projects & Applications — PanelRadient" },
     ],
   }),
+  errorComponent: () => <ProjectsPage />,
   component: ProjectsPage,
 });
 
@@ -47,10 +48,13 @@ function ProjectsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getProjectsFn({}).then((data) => {
-      setProjects(data as any[]);
-      setLoading(false);
-    }).catch(() => setLoading(false));
+    Promise.resolve()
+      .then(() => getProjectsFn({}))
+      .then((data) => {
+        setProjects((data as any[]) ?? []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
   return (

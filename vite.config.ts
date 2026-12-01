@@ -6,7 +6,22 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const nitroOptions = {
+  preset: process.env.NITRO_PRESET ?? "cloudflare-module",
+  rolldownConfig: {
+    plugins: [{
+      name: "normalize-tr46-punycode-import",
+      transform(source: string, id: string) {
+        if (id.replace(/\\/g, "/").includes("/node_modules/tr46/index.js")) {
+          return source.replace('require("punycode/")', 'require("punycode")');
+        }
+      },
+    }],
+  },
+};
+
 export default defineConfig({
+  nitro: nitroOptions,
   tanstackStart: {
     server: { entry: "server" },
   },

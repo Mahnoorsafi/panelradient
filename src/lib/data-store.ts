@@ -36,7 +36,7 @@ const DEFAULTS = {
   projects: [
     { id: "1", title: "Modern Villa", location: "Cluj-Napoca, RO", area: "290 m²", panels: 96, savings: "37%", description: "Complete radiant ceiling installation across 3 floors. 10-day install.", createdAt: "2025-03-10" },
     { id: "2", title: "Business Center", location: "Bucharest, RO", area: "4,200 m²", panels: 1320, savings: "32%", description: "Open-plan offices with zoned radiant panels and smart thermostat integration.", createdAt: "2025-05-22" },
-    { id: "3", title: "Hotel Complex", location: "Brașov, RO", area: "8,600 m²", panels: 2740, savings: "35%", description: "Luxury hotel: 120 rooms, lobby, spa. Guest feedback: "room is always perfectly comfortable."", createdAt: "2025-07-15" },
+    { id: "3", title: "Hotel Complex", location: "Brașov, RO", area: "8,600 m²", panels: 2740, savings: "35%", description: "Luxury hotel: 120 rooms, lobby, spa. Guest feedback: \"room is always perfectly comfortable.\"", createdAt: "2025-07-15" },
     { id: "4", title: "Private Hospital", location: "Timișoara, RO", area: "6,100 m²", panels: 1980, savings: "29%", description: "Medical-grade installation meeting hygiene and EMI standards. Silent operation critical.", createdAt: "2025-09-01" },
     { id: "5", title: "Cliffside Residence", location: "Sinaia, RO", area: "420 m²", panels: 140, savings: "41%", description: "Mountain home. Winter heating season is long — savings particularly high vs. gas.", createdAt: "2025-11-18" },
     { id: "6", title: "Coworking Loft", location: "Oradea, RO", area: "1,100 m²", panels: 360, savings: "34%", description: "Converted industrial space. Panels hidden behind new drywall ceiling — invisible result.", createdAt: "2026-01-05" },
@@ -205,11 +205,11 @@ We work with **certified solar panel installers** across Romania and the UK. Whe
 
 | Item | Annual Cost (without solar) | Annual Cost (with solar) |
 |---|---|---|
-| Heating & cooling | ~€800 | ~€200 |
-| System amortization | €180/year | €180/year |
-| **Total** | **~€980/year** | **~€380/year** |
+| Heating & cooling | ~£688 | ~£172 |
+| System amortization | £155/year | £155/year |
+| **Total** | **~£843/year** | **~£327/year** |
 
-*Based on Romanian energy prices and average Central European climate. UK figures vary.*
+*Illustrative conversions at €1 = £0.86, based on Romanian energy prices and average Central European climate. UK figures vary.*
 
 ## What We Need from You
 

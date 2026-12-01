@@ -246,7 +246,7 @@ function ContactPage() {
                       <select value={form.budget} onChange={e => set("budget", e.target.value)}
                         className="w-full appearance-none rounded-lg border border-border bg-surface/60 px-3 py-2.5 text-sm outline-none focus:border-accent">
                         <option value="">Prefer not to say</option>
-                        {["Under €5,000", "€5,000–€15,000", "€15,000–€40,000", "€40,000–€100,000", "Over €100,000"].map(o => <option key={o}>{o}</option>)}
+                        {["Under £4,300", "£4,300–£12,900", "£12,900–£34,400", "£34,400–£86,000", "Over £86,000"].map(o => <option key={o}>{o}</option>)}
                       </select>
                     </div>
                   </div>

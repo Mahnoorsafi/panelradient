@@ -54,10 +54,10 @@ export function SiteFooter() {
         <div>
           <h4 className="mb-4 text-[10px] uppercase tracking-[0.3em] text-accent/70">{t("footer.resources")}</h4>
           <ul className="space-y-2 text-sm">
-            <li className="text-foreground/60 hover:text-accent cursor-pointer">{t("footer.brochures")}</li>
-            <li className="text-foreground/60 hover:text-accent cursor-pointer">{t("footer.cad")}</li>
-            <li className="text-foreground/60 hover:text-accent cursor-pointer">{t("footer.install")}</li>
-            <li className="text-foreground/60 hover:text-accent cursor-pointer">{t("footer.tech")}</li>
+            <li><a href="/panelradiant-consolidated-offer.pdf" target="_blank" rel="noreferrer" className="text-foreground/60 hover:text-accent">{t("footer.brochures")}</a></li>
+            <li><a href="/panelradient-brochure.docx" download className="text-foreground/60 hover:text-accent">Panel brochure</a></li>
+            <li><a href="/panelradiant-consolidated-offer.pdf" download className="text-foreground/60 hover:text-accent">Consolidated technical offer</a></li>
+            <li><Link to="/technology" className="text-foreground/60 hover:text-accent">{t("footer.tech")}</Link></li>
           </ul>
         </div>
 

@@ -14,6 +14,7 @@ export const Route = createFileRoute("/blog")({
       { name: "description", content: "UK heatwaves, the debate around banning air conditioning, and how water-based radiant ceiling panels offer a quieter, more efficient alternative." },
     ],
   }),
+  errorComponent: () => <BlogPage />,
   component: BlogPage,
 });
 
@@ -25,10 +26,13 @@ function BlogPage() {
   const [active, setActive] = useState<any>(null);
 
   useEffect(() => {
-    getPostsFn({}).then((data) => {
-      setPosts(data as any[]);
-      setLoading(false);
-    }).catch(() => setLoading(false));
+    Promise.resolve()
+      .then(() => getPostsFn({}))
+      .then((data) => {
+        setPosts((data as any[]) ?? []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
   if (active) return <ArticleView post={active} onBack={() => setActive(null)} />;
@@ -148,7 +152,10 @@ function ArticleView({ post, onBack }: { post: any; onBack: () => void }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    getCommentsFn({ data: { postId: post.id } }).then(c => setComments(c as any[]));
+    Promise.resolve()
+      .then(() => getCommentsFn({ data: { postId: post.id } }))
+      .then(c => setComments((c as any[]) ?? []))
+      .catch(() => {});
   }, [post.id]);
 
   async function handleComment(e: React.SyntheticEvent<HTMLFormElement>) {

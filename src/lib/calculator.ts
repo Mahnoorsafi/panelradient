@@ -18,9 +18,13 @@ export interface ConfigResult {
   peakLoadKw: number;
   yearlySavingsEur: number;
   costEur: number;
+  yearlySavingsGbp: number;
+  costGbp: number;
   roiYears: number;
   co2Tons: number;
 }
+
+export const EUR_TO_GBP = 0.86;
 
 // Heuristic — calibrated to plausible mid-EU residential numbers.
 export function calculate(input: ConfigInput): ConfigResult {
@@ -64,6 +68,8 @@ export function calculate(input: ConfigInput): ConfigResult {
     peakLoadKw,
     yearlySavingsEur,
     costEur,
+    yearlySavingsGbp: Math.round(yearlySavingsEur * EUR_TO_GBP),
+    costGbp: Math.round(costEur * EUR_TO_GBP),
     roiYears,
     co2Tons,
   };
@@ -71,4 +77,8 @@ export function calculate(input: ConfigInput): ConfigResult {
 
 export function formatEuro(n: number) {
   return new Intl.NumberFormat("en-EU", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+}
+
+export function formatPound(n: number) {
+  return new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(n);
 }

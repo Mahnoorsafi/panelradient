@@ -46,7 +46,7 @@ if (!i18n.isInitialized) {
       fallbackLng: "en",
       supportedLngs: SUPPORTED,
       interpolation: { escapeValue: false },
-      initImmediate: false,
+      initAsync: false,
       react: { useSuspense: false },
     });
 

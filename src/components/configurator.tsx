@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useServerFn } from "@tanstack/react-start";
-import { calculate, formatEuro, type ConfigInput, type ConfigResult, type BuildingType, type Insulation, type Climate, type Mode } from "@/lib/calculator";
+import { calculate, formatPound, type ConfigInput, type ConfigResult, type BuildingType, type Insulation, type Climate, type Mode } from "@/lib/calculator";
 import { generateRecommendation } from "@/lib/ai.functions";
 import { Sparkles, Loader2, ArrowRight } from "lucide-react";
 
@@ -142,8 +142,8 @@ export function Configurator() {
         <div className="grid grid-cols-2 gap-3">
           <Stat label={t("config.results.panels")} value={`${result.panels}`} accent />
           <Stat label={t("config.results.load")} value={`${result.peakLoadKw.toFixed(1)} kW`} />
-          <Stat label={t("config.results.savings")} value={formatEuro(result.yearlySavingsEur)} accent />
-          <Stat label={t("config.results.cost")} value={formatEuro(result.costEur)} />
+          <Stat label={t("config.results.savings")} value={formatPound(result.yearlySavingsGbp)} accent />
+          <Stat label={t("config.results.cost")} value={formatPound(result.costGbp)} />
           <Stat label={t("config.results.roi")} value={`${result.roiYears.toFixed(1)} y`} />
           <Stat label={t("config.results.co2")} value={`${result.co2Tons.toFixed(1)} t/y`} />
         </div>
